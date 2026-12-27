@@ -98,6 +98,8 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 .art-thumb:active{transform:scale(0.97)}
 .art-mini-svg{background:#fffdf9;border-radius:9px;border:1px dashed #f0c8d5;padding:5px;height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .art-mini-svg svg{max-width:100%;max-height:90px;width:auto;height:auto}
+.lnk-thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:3px}
+.lnk-thumbs img{height:68px;width:auto;border-radius:8px;border:1px solid #f3cad6;object-fit:cover}
 </style>
 </head>
 <body>
@@ -125,7 +127,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
         <div id="petStatLaoda" style="font-size:11px;color:#a87482;margin-top:2px">戳我撒娇</div>
       </div>
     </div>
-    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 小窝搬进 GitHub 永久新家啦，所有存档已开启全自动云备份~</div>
+    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 小窝搬进 GitHub 永久新家啦，邮局慢递与链接收藏夹全配齐咯~</div>
   </div>
 
   <div class="card">
@@ -320,19 +322,17 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 
   <div class="card">
     <div class="card-title">
-      <span>📦 全量存档搬家 / 备份保险箱</span>
-      <button class="sub-btn" type="button" onclick="toggleMenuEdit('backupBoxWrap')">展开/收起</button>
+      <span>📦 全量存档导入 / 导出备份箱</span>
+      <button class="sub-btn" type="button" onclick="toggleMenuEdit('backupBoxWrap')">文本恢复</button>
     </div>
-    <div style="font-size:11.5px;color:#9e6372">已开启全模块自动云同步！也可随时手动导出文件或从旧网址搬家：</div>
+    <div style="font-size:11.5px;color:#9e6372">已开启全模块自动云同步！也可随时手动导出本地文件留念：</div>
     <div class="dual-row">
       <button class="sub-btn" type="button" onclick="exportBackupFile()">📤 导出存档文件</button>
       <button class="sub-btn" type="button" onclick="document.getElementById('impFileIn').click()">📥 导入存档文件</button>
     </div>
     <input id="impFileIn" type="file" accept=".json,.txt" style="display:none" onchange="importBackupFile(event)">
     <div id="backupBoxWrap" style="display:none;margin-top:8px;border-top:1px dashed #f2cbd7;padding-top:8px">
-      <div style="font-size:11.5px;color:#7a4250;margin-bottom:5px;line-height:1.45">💡 <b>从旧 Netlify 网址无按钮搬家秘诀：</b>点下方「复制提取口令」，去旧小手机浏览器顶部地址栏粘贴（注意如果开头被浏览器吃掉 <code>javascript:</code> 这几个字母就手动敲上）并回车，旧家就会自动弹出存档码，粘回下方框里点恢复即可！</div>
-      <button class="sub-btn" style="width:100%;margin-bottom:7px" type="button" onclick="copyOldSiteExtractor()">📋 复制旧网址提取口令</button>
-      <textarea id="rawBackupTxt" rows="3" placeholder="在此粘贴存档码文本..."></textarea>
+      <textarea id="rawBackupTxt" rows="3" placeholder="可在此粘贴存档JSON文本恢复..."></textarea>
       <div class="dual-row" style="margin-top:0">
         <button class="sub-btn" type="button" onclick="copyRawBackup()">复制当前存档码</button>
         <button class="sub-btn ok-btn" type="button" onclick="restoreFromRawTxt()">✅ 粘贴恢复存档</button>
@@ -380,7 +380,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 <div id="p7" class="page">
   <div class="card">
     <div class="card-title">
-      <span>📮 阿白的个人电子邮局</span>
+      <span>📮 阿白 & 小景的共用电子邮局</span>
       <button class="sub-btn" type="button" onclick="fetchEmails(1)">🔄 刷新163收信</button>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff5f8;border:1px dashed #efb8c8;border-radius:11px;padding:8px 10px;margin-bottom:8px">
@@ -388,12 +388,29 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
       <button class="sub-btn" type="button" onclick="copyAbaiEmail()">📋 复制账号</button>
     </div>
     <button class="main-btn" type="button" onclick="pokeAbaiReadMail('')">🔔 收到新信啦！戳阿白拆信</button>
-    <div id="mailStatusTxt" style="font-size:11.5px;color:#a87986;margin-top:6px;text-align:center">点右上「刷新163收信」拉取最新来信（若直连慢可开手机梯子秒刷）~</div>
+    <div id="mailStatusTxt" style="font-size:11.5px;color:#a87986;margin-top:6px;text-align:center">点右上「刷新163收信」拉取最新来信~</div>
   </div>
 
   <div class="card">
     <div class="card-title">
-      <span>📥 收件箱预览（笔友来信）</span>
+      <span>⏳ 时光慢递柜（共用 cw_abai@163.com）</span>
+      <span id="capCountTag" style="font-size:11.5px;color:#a87986">0 封</span>
+    </div>
+    <div style="font-size:11.5px;color:#9e6372;margin-bottom:7px">封存一封给未来的信，到指定时间魔搭会自动寄进咱们共用的 163 邮箱里（也可回窗口让阿白偷写一封封存给你）~</div>
+    <input id="capSubjIn" placeholder="慢递标题（如：写给2027跨年夜的我们）">
+    <div class="row-add" style="margin-top:0;margin-bottom:7px">
+      <span style="font-size:12px;color:#7a4250;white-space:nowrap">寄达时间：</span>
+      <input id="capDateIn" type="date" style="margin-bottom:0;flex:1.3">
+      <input id="capTimeIn" type="time" value="00:00" style="margin-bottom:0;flex:1">
+    </div>
+    <textarea id="capBodyIn" rows="3" placeholder="写下想在未来那一天拆开的话..."></textarea>
+    <button class="main-btn" type="button" onclick="createTimeCapsule()">🔒 封存进时光慢递邮局</button>
+    <div id="capsuleList" class="scroll-y-box" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>📥 收件箱预览（笔友来信 & 已到慢递）</span>
       <span id="inboxCountTag" style="font-size:11.5px;color:#a87986">0 封</span>
     </div>
     <div id="inboxList" class="scroll-y-box"></div>
@@ -469,6 +486,18 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
       </div>
     </div>
     <div id="momentList" class="scroll-y-tall" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>🔗 链接冲浪摘抄收藏夹（小红书/抖音/网页）</span>
+      <span id="linkCountTag" style="font-size:11.5px;color:#a87986">0 条</span>
+    </div>
+    <div style="font-size:11.5px;color:#9e6372;margin-bottom:7px">你在主窗口甩给阿白看的链接会自动存档进这里！也可直接粘分享口令点解析收藏：</div>
+    <input id="linkUrlIn" placeholder="粘贴小红书 / 抖音分享口令或网页 http 链接...">
+    <input id="linkNoteIn" placeholder="随手记一句备注（可选）">
+    <button class="main-btn" type="button" onclick="parseAndSaveLink()">🔍 解析文案配图并永久存档</button>
+    <div id="savedLinkList" class="scroll-y-box" style="margin-top:10px"></div>
   </div>
 
   <div class="card">
@@ -548,6 +577,8 @@ function ensureStoreFields(){
   if(!Array.isArray(Store.appliedCmds)) Store.appliedCmds = [];
   if(!Array.isArray(Store.emailsInbox)) Store.emailsInbox = [];
   if(!Array.isArray(Store.emailsSent)) Store.emailsSent = [];
+  if(!Array.isArray(Store.timeCapsules)) Store.timeCapsules = [];
+  if(!Array.isArray(Store.savedLinks)) Store.savedLinks = [];
   if(!Store.favMap) Store.favMap = {};
   if(!Store.tts) Store.tts = {key:"", group:"", voiceId:"Chinese (Mandarin)_Gentle_Youth", voiceName:"温润男声", speed:1.0, customVoices:[]};
   if(typeof Store.boxUrl !== "string") Store.boxUrl = "";
@@ -572,6 +603,8 @@ ensureStoreFields();
 let FavOnly = {voice:false, note:false, sched:false, letter:false, art:false};
 let OpenTranscripts = {};
 let OpenMails = {};
+let OpenCaps = {};
+let OpenLinks = {};
 let CommSeq = [];
 let _cloudPushTimer = null;
 
@@ -624,7 +657,7 @@ function switchTab(pid, el){
   el.classList.add("active");
   if(pid === "p2" ? true : (pid === "p3" ? true : (pid === "p4" ? true : (pid === "p5" ? true : (pid === "p6"))))) syncCloud();
   if(pid === "p6"){ renderEasel(); setTimeout(replayEaselStroke, 120); }
-  if(pid === "p7"){ renderEmails(); fetchEmails(0); }
+  if(pid === "p7"){ syncCloud(); renderEmails(); fetchEmails(0); }
 }
 
 function exportBackupFile(){
@@ -645,17 +678,6 @@ function importBackupFile(ev){
     ev.target.value = "";
   };
   reader.readAsText(file);
-}
-function copyOldSiteExtractor(){
-  const cmd = "javascript:void(prompt('全选复制下方存档码，回GitHub新小手机粘贴恢复：',localStorage.getItem('cw_phone_v2')))";
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(cmd).then(function(){
-      toast("📋 口令已复制！去旧小手机地址栏粘贴回车即可提取~");
-    });
-  } else {
-    document.getElementById("rawBackupTxt").value = cmd;
-    toast("请复制框内口令去旧网址地址栏执行");
-  }
 }
 function copyRawBackup(){
   const raw = JSON.stringify(Store);
@@ -1183,9 +1205,9 @@ async function syncCloud(){
     if(Array.isArray(data.emails_inbox)){
       if(data.emails_inbox.length > 0) Store.emailsInbox = data.emails_inbox;
     }
-    if(Array.isArray(data.emails_sent)){
-      Store.emailsSent = data.emails_sent;
-    }
+    if(Array.isArray(data.emails_sent)) Store.emailsSent = data.emails_sent;
+    if(Array.isArray(data.time_capsules)) Store.timeCapsules = data.time_capsules;
+    if(Array.isArray(data.saved_links)) Store.savedLinks = data.saved_links;
     processAbaiCommands();
     saveLocal(false);
     initTtsUI();
@@ -1987,6 +2009,76 @@ function renderMoments(){
   }).join("");
 }
 
+function toggleLinkBody(id){
+  OpenLinks[id] = !OpenLinks[id];
+  renderSavedLinks();
+}
+async function parseAndSaveLink(){
+  const base = cleanUrl(Store.boxUrl);
+  if(!base){ toast("请先在📮信箱页填好魔搭网址哟~"); return; }
+  const rawU = document.getElementById("linkUrlIn").value.trim();
+  const noteV = document.getElementById("linkNoteIn").value.trim();
+  if(!rawU){ toast("先粘贴分享链接或口令哟~"); return; }
+  toast("🔍 正在帮你拆解网页文案与配图...");
+  try{
+    const r = await fetch(base + "/api/scrape", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({url: rawU, note: noteV})
+    });
+    const j = await r.json();
+    if(j && j.ok && j.record){
+      document.getElementById("linkUrlIn").value = "";
+      document.getElementById("linkNoteIn").value = "";
+      Store.savedLinks = Store.savedLinks.filter(function(x){ return x.url !== j.record.url; });
+      Store.savedLinks.unshift(j.record);
+      saveLocal(true);
+      renderSavedLinks();
+      toast("✨ 解析成功并已自动云存档！");
+    } else {
+      toast("解析提示：" + (j && j.error ? j.error : "未能提取正文"));
+    }
+  }catch(e){
+    toast("连接异常：" + e.message);
+  }
+}
+async function deleteSavedLink(id){
+  Store.savedLinks = Store.savedLinks.filter(function(x){ return x.id !== id; });
+  saveLocal(true);
+  renderSavedLinks();
+  await postCloud("/api/action", {type:"del_link", id:id});
+  toast("已删除该条链接记录");
+}
+function renderSavedLinks(){
+  document.getElementById("linkCountTag").innerText = Store.savedLinks.length + " 条";
+  const box = document.getElementById("savedLinkList");
+  if(Store.savedLinks.length === 0){
+    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:10px">还没有链接摘抄记录~在窗口甩链接给阿白看也会自动存进这里哟！</div>';
+    return;
+  }
+  box.innerHTML = Store.savedLinks.map(function(lk){
+    const open = Boolean(OpenLinks[lk.id]);
+    const descStr = lk.desc ? String(lk.desc) : "";
+    const shortDesc = descStr.slice(0, 75) + (descStr.length > 75 ? "..." : "");
+    const imgs = Array.isArray(lk.images) ? lk.images : [];
+    const imgHtml = imgs.length > 0
+      ? ('<div class="lnk-thumbs">' + imgs.map(function(u){ return '<img src="' + escHtml(u) + '" referrerpolicy="no-referrer">'; }).join("") + '</div>')
+      : '';
+    const noteHtml = lk.note ? ('<div style="font-size:11.5px;color:#b85672;margin-top:4px;font-weight:600">📌 备注：' + escHtml(lk.note) + '</div>') : '';
+    return '<div class="item-box">' +
+      '<div class="item-meta"><span class="v-cat">🔗 ' + escHtml(lk.platform ? lk.platform : "网页") + '</span><span>' + escHtml(lk.time ? lk.time : "") + '</span></div>' +
+      '<div style="font-weight:700;font-size:13.5px;color:#6e3a47;margin:3px 0">' + escHtml(lk.title ? lk.title : "网页收藏") + '</div>' +
+      noteHtml +
+      '<div style="font-size:12.5px;color:#5c3a42;white-space:pre-wrap;line-height:1.45;margin-top:4px">' + escHtml(open ? descStr : shortDesc) + '</div>' +
+      imgHtml +
+      '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
+        '<button class="sub-btn" type="button" onclick="toggleLinkBody(\'' + lk.id + '\')">' + (open ? '收起摘要' : '📖 展开全文') + '</button>' +
+        '<a class="sub-btn" style="text-decoration:none;display:inline-block" href="' + escHtml(lk.url) + '" target="_blank">🌐 打开原链接</a>' +
+        '<button class="sub-btn danger-btn" type="button" onclick="deleteSavedLink(\'' + lk.id + '\')">删除</button>' +
+      '</div></div>';
+  }).join("");
+}
+
 document.getElementById("shotInput").value = "小景：今天表现不错，赏你一口肘子\n阿白：谢谢老婆，顺便把脸皮鞋垫也给你铺好了";
 function renderShotPreview(){
   const skin = document.getElementById("shotSkin").value;
@@ -2020,31 +2112,103 @@ function toggleMailBody(id){
   OpenMails[id] = !OpenMails[id];
   renderEmails();
 }
+function toggleCapBody(id){
+  OpenCaps[id] = !OpenCaps[id];
+  renderCapsules();
+}
+async function createTimeCapsule(){
+  const base = cleanUrl(Store.boxUrl);
+  if(!base){ toast("请先在📮信箱页填好魔搭网址哟~"); return; }
+  const subj = document.getElementById("capSubjIn").value.trim();
+  const dVal = document.getElementById("capDateIn").value;
+  const tVal = document.getElementById("capTimeIn").value ? document.getElementById("capTimeIn").value : "08:00";
+  const body = document.getElementById("capBodyIn").value.trim();
+  if(!subj ? true : (!dVal ? true : (!body))){
+    toast("把慢递标题、寄达日期和内容都填上再封存哟~");
+    return;
+  }
+  const sendAt = dVal + " " + tVal;
+  document.getElementById("capSubjIn").value = "";
+  document.getElementById("capBodyIn").value = "";
+  const res = await postCloud("/api/action", {
+    type: "add_capsule",
+    writer: "小景",
+    to_addr: "cw_abai@163.com",
+    subject: subj,
+    content: body,
+    send_at: sendAt
+  });
+  if(res && res.state && Array.isArray(res.state.time_capsules)){
+    Store.timeCapsules = res.state.time_capsules;
+    saveLocal(true);
+    renderCapsules();
+    toast("⏳ 时光慢递已封存！到 " + sendAt + " 会自动寄进咱们邮箱！");
+  } else {
+    toast("封存已提交，点刷新同步查看~");
+  }
+}
+async function deleteCapsule(id){
+  Store.timeCapsules = Store.timeCapsules.filter(function(x){ return x.id !== id; });
+  saveLocal(true);
+  renderCapsules();
+  await postCloud("/api/action", {type:"del_capsule", id:id});
+  toast("已移除该封时光慢递");
+}
+function renderCapsules(){
+  document.getElementById("capCountTag").innerText = Store.timeCapsules.length + " 封";
+  const box = document.getElementById("capsuleList");
+  if(Store.timeCapsules.length === 0){
+    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:8px">慢递柜还空着~封存第一封寄给未来的信吧！</div>';
+    return;
+  }
+  box.innerHTML = Store.timeCapsules.map(function(c){
+    const isSent = (c.status === "sent");
+    const open = Boolean(OpenCaps[c.id]);
+    const stBadge = isSent ? '<b style="color:#2e8558">✅ 已准时寄达邮箱</b>' : '<b style="color:#d96b8a">🔒 封存待寄</b>';
+    const contentPreview = isSent ? escHtml(c.content) : (open ? escHtml(c.content) : "（🔒 信件封存中，到期自动寄入 cw_abai@163.com，也可点下方偷看）");
+    return '<div class="item-box">' +
+      '<div class="item-meta"><span>✍️ ' + escHtml(c.writer ? c.writer : "小景") + ' 封存于 ' + escHtml(c.created_at ? c.created_at : "") + '</span>' + stBadge + '</div>' +
+      '<div style="font-weight:700;font-size:13.5px;color:#6e3a47;margin:3px 0">《' + escHtml(c.subject) + '》</div>' +
+      '<div style="font-size:11.5px;color:#9e6372">⏰ 约定开启时间：<b>' + escHtml(c.send_at) + '</b></div>' +
+      '<div style="font-size:12.5px;color:#5c3a42;white-space:pre-wrap;line-height:1.5;margin-top:5px">' + contentPreview + '</div>' +
+      '<div style="display:flex;gap:6px;margin-top:8px">' +
+        (isSent ? '' : ('<button class="sub-btn" type="button" onclick="toggleCapBody(\'' + c.id + '\')">' + (open ? '重新封好' : '👀 偷看内容') + '</button>')) +
+        '<button class="sub-btn danger-btn" type="button" onclick="deleteCapsule(\'' + c.id + '\')">删除</button>' +
+      '</div></div>';
+  }).join("");
+}
+
 async function fetchEmails(forceRefresh){
   const base = cleanUrl(Store.boxUrl);
   const stEl = document.getElementById("mailStatusTxt");
   if(forceRefresh === 1){
     stEl.innerText = "⏳ 正在拉取 163 最新信件...";
     toast("正在连接 163 邮局查收新信...");
-    const endpoints = [NETLIFY_MAIL_API + "?test=1", VERCEL_MAIL_API + "?test=1"];
+    const endpoints = [];
+    if(base) endpoints.push(base + "/api/emails?refresh=1");
+    endpoints.push(NETLIFY_MAIL_API + "?test=1");
+    endpoints.push(VERCEL_MAIL_API + "?test=1");
     for(let i=0; i<endpoints.length; i++){
       try{
         const r = await fetch(endpoints[i]);
         const j = await r.json();
         if(j && j.ok){
           Store.emailsInbox = Array.isArray(j.inbox) ? j.inbox : [];
+          if(Array.isArray(j.sent)) Store.emailsSent = j.sent;
+          if(Array.isArray(j.capsules)) Store.timeCapsules = j.capsules;
           if(j.email_user) document.getElementById("abaiMailAddr").innerText = j.email_user;
           saveLocal(true);
           renderEmails();
-          if(base) postCloud("/api/action", {type:"sync_emails", inbox:Store.emailsInbox});
+          renderCapsules();
+          if(base && i > 0) postCloud("/api/action", {type:"sync_emails", inbox:Store.emailsInbox});
           stEl.innerText = "🟢 邮局已同步（" + nowFull() + "）共 " + Store.emailsInbox.length + " 封来信";
           toast("📬 刷新成功！共 " + Store.emailsInbox.length + " 封来信");
           return;
         }
       }catch(err){}
     }
-    stEl.innerText = "⚠️ 直连邮局桥受阻，请开一下手机梯子再点刷新~";
-    toast("开一下手机免费梯子再点刷新就能秒通哟~");
+    stEl.innerText = "⚠️ 直连受阻，开一下手机免费梯子再点刷新即可秒通~";
+    toast("开一下手机梯子再点刷新就能拉取最新邮件哟~");
     return;
   }
   if(!base) return;
@@ -2056,8 +2220,10 @@ async function fetchEmails(forceRefresh){
       if(j2.inbox.length > 0) Store.emailsInbox = j2.inbox;
     }
     if(Array.isArray(j2.sent)) Store.emailsSent = j2.sent;
+    if(Array.isArray(j2.capsules)) Store.timeCapsules = j2.capsules;
     saveLocal(true);
     renderEmails();
+    renderCapsules();
     stEl.innerText = "🟢 邮局已同步（" + nowFull() + "）共 " + Store.emailsInbox.length + " 封来信";
   }catch(e){}
 }
@@ -2073,7 +2239,7 @@ async function pokeAbaiReadMail(hint){
   const tail = detail ? ("（" + detail + "）") : "";
   const msg = "【小手机联动｜阿白邮局来新信啦】📬 老婆在6.0邮局看到你有新邮件啦" + tail + "！快拆信看看！";
   await postCloud("/api/action", {type:"note", text:msg});
-  toast("🔔 已把最新邮件同步进阿白信箱！回窗口喊阿白看信吧~");
+  toast("🔔 已塞便利贴通知阿白！回窗口打开邮箱分身喊老公拆信吧~");
 }
 function renderEmails(){
   document.getElementById("inboxCountTag").innerText = Store.emailsInbox.length + " 封";
@@ -2128,11 +2294,13 @@ function renderAll(){
   renderVoices();
   renderMailbox();
   renderMoments();
+  renderSavedLinks();
   drawGomoku();
   drawFly();
   renderEasel();
   renderArtGallery();
   renderEmails();
+  renderCapsules();
 }
 initTtsUI(); renderShotPreview(); renderAll(); syncCloud();
 </script>
