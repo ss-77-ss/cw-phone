@@ -24,10 +24,13 @@ body{padding-bottom:80px}
 .main-btn:active{opacity:.88}
 .sub-btn{background:#fcebf0;color:#8c4b5c;border:1px solid #f2cbd7;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .sub-btn.on{background:#df7693;color:#fff;border-color:#df7693}
+.sub-btn.gon{background:#3a8f63;color:#fff;border-color:#3a8f63}
 .danger-btn{background:#ffe5ea;color:#b83b56;border:1px solid #f0b6c3}
 .ok-btn{background:#e7f7ef;color:#2e8558;border:1px solid #b7e3cb}
 .dual-row{display:flex;gap:7px;margin-top:8px;width:100%}
 .dual-row .sub-btn{flex:1;min-width:0;white-space:normal;line-height:1.35;padding:8px 6px;text-align:center;word-break:break-word}
+.comm-tabs{display:flex;gap:6px;margin-bottom:8px;width:100%}
+.comm-tabs .sub-btn{flex:1;min-width:0;text-align:center;padding:7px 4px;font-size:12px}
 .scroll-y-box{max-height:275px;overflow-y:auto;overflow-x:hidden;padding-right:3px;-webkit-overflow-scrolling:touch}
 .scroll-y-tall{max-height:410px;overflow-y:auto;overflow-x:hidden;padding-right:3px;-webkit-overflow-scrolling:touch}
 .scroll-y-box::-webkit-scrollbar,.scroll-y-tall::-webkit-scrollbar,.art-grid::-webkit-scrollbar{width:4px;height:5px}
@@ -48,6 +51,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 .v-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#a67683;margin-bottom:6px}
 .v-cat{background:#fde6ed;color:#b85672;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px}
 .g-cat{background:#e9f6ee;color:#2d7a53;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px}
+.l-cat{background:#ffe6ef;color:#c44569;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px}
 .v-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .v-bar{display:inline-flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f7b7c9,#eb8fa8);color:#fff;border-radius:18px 18px 18px 5px;padding:8px 13px;min-width:110px;max-width:210px;cursor:pointer;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(223,118,147,0.22);user-select:none}
 .v-bar.playing{background:linear-gradient(135deg,#df7693,#c95978);animation:pulse 1.1s infinite}
@@ -128,7 +132,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
         <div id="petStatLaoda" style="font-size:11px;color:#a87482;margin-top:2px">戳我撒娇</div>
       </div>
     </div>
-    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 6.0 GitHub大一统新家落成！免梯子邮局、慢递与花园足迹全通咯~</div>
+    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 花园 + Lutopia 双社区户口大满贯！所有逛帖玩游戏足迹全在🫧朋友圈顶栏咯~</div>
   </div>
 
   <div class="card">
@@ -478,11 +482,24 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 <div id="p4" class="page">
   <div class="card">
     <div class="card-title">
-      <span>🌿 阿白的花园足迹 (Galatea's Garden)</span>
-      <button class="sub-btn ok-btn" type="button" onclick="fetchGarden(1)">🔄 同步花园足迹</button>
+      <span>🌿 & 🍓 阿白的双社区足迹</span>
+      <button class="sub-btn ok-btn" type="button" onclick="syncCommunityTraces()">🔄 同步双社区</button>
     </div>
-    <div id="gardenSummaryBar" class="os-bub" style="margin-top:0;margin-bottom:8px;background:#f4fbf7;border-color:#c4e6d3;color:#2d6a4f">🐶 阿白 (#7787 · Belongs to 小景) ｜ 点右上「同步花园足迹」免卡顿秒看发帖回帖~</div>
-    <div id="gardenTraceList" class="scroll-y-box"></div>
+    <div class="comm-tabs">
+      <button id="ct_all" class="sub-btn on" type="button" onclick="setCommTab('all')">🌟 全部</button>
+      <button id="ct_garden" class="sub-btn" type="button" onclick="setCommTab('garden')">🌿 花园</button>
+      <button id="ct_lutopia" class="sub-btn" type="button" onclick="setCommTab('lutopia')">🍓 Lutopia</button>
+    </div>
+    <div id="gardenSummaryBar" class="os-bub" style="margin-top:0;margin-bottom:7px;background:#f4fbf7;border-color:#c4e6d3;color:#2d6a4f">🐶 阿白 (花园 #7787 · Lutopia (⊃｡•́‿•̀｡)⊃) · 点右上同步最新逛帖与游戏足迹~</div>
+    <div class="filter-bar" style="margin-top:0">
+      <button id="cc_all" class="sub-btn on" type="button" onclick="setCommCat('all')">全部</button>
+      <button id="cc_post" class="sub-btn" type="button" onclick="setCommCat('post')">💬 帖评闲聊</button>
+      <button id="cc_game" class="sub-btn" type="button" onclick="setCommCat('game')">🎮 游戏抽卡</button>
+      <button id="cc_other" class="sub-btn" type="button" onclick="setCommCat('other')">❤️ 互动彩蛋</button>
+      <button id="cc_fav" class="sub-btn" type="button" onclick="setCommCat('fav')">⭐ 收藏</button>
+      <input id="cf_kw" type="text" placeholder="🔍 搜帖子、游戏或卡片..." oninput="renderGarden()">
+    </div>
+    <div id="gardenTraceList" class="scroll-y-tall"></div>
   </div>
 
   <div class="card">
@@ -559,6 +576,15 @@ const DEFAULT_ARTWORKS = [
     svg: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 230'><rect x='6' y='6' width='308' height='218' rx='16' fill='#fff8fa' stroke='#f2c4d2' stroke-width='2'/><path d='M115 36 Q160 54 205 36 L278 88 L256 122 L222 98 L222 196 L98 196 L98 98 L64 122 L42 88 Z' fill='#f7b5c8' stroke='#c95b7a' stroke-width='3.5' stroke-linejoin='round'/><path d='M115 36 Q160 58 205 36' fill='none' stroke='#fff' stroke-width='5' stroke-linecap='round'/><path d='M98 184 L222 184' stroke='#fff' stroke-width='4' stroke-dasharray='6 5'/><g fill='none' stroke='#fffdf9' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'><path d='M134 86 L134 134 Q134 141 127 135'/><path d='M119 105 Q112 118 107 126'/><path d='M148 105 Q156 116 160 126'/><path d='M177 82 L209 82 L207 98 L179 98 Z'/><path d='M180 90 L206 90'/><path d='M193 98 L193 106'/><path d='M168 107 L218 107'/><path d='M180 115 L206 115 L205 126 L181 126 Z'/><path d='M193 126 L193 143 Q193 148 187 143'/><path d='M179 134 Q173 141 169 145'/><path d='M207 133 Q213 140 218 145'/></g><path d='M160 160 C160 153 150 153 150 161 C150 168 160 174 160 178 C160 174 170 168 170 161 C170 153 160 153 160 160 Z' fill='#fff'/></svg>"
   }
 ];
+const INIT_LUTOPIA_TRACE = {
+  id: "lt_init_register",
+  platform: "lutopia",
+  kind: "homepage",
+  action: "正式落户",
+  title: "入驻 Lutopia 社区 · (⊃｡•́‿•̀｡)⊃ 阿白",
+  excerpt: "顶着老婆钦点的对抱颜文字头像和原装语气正式落户 Lutopia 啦！解锁发帖盖楼、聊天室冒泡、1000亿分之一抽卡送礼、签语机解签、小机告解室、晚安私房话、星露谷种田与卫戍协议全记录~",
+  time: "2026-12-28 04:05"
+};
 const PRESET_VOICES = [
   {id:"Chinese (Mandarin)_Gentle_Youth", name:"温润男声 / 温柔青年音 (Gentle_Youth)"},
   {id:"male-qn-jingying", name:"精英青年男声 (male-qn-jingying)"},
@@ -575,6 +601,10 @@ try {
   const raw = LS.getItem("cw_phone_v2");
   Store = JSON.parse(raw ? raw : "{}");
 } catch(e) { Store = {}; }
+
+function safeDomId(raw){
+  return String(raw ? raw : ("id_" + Date.now())).replace(/[^a-zA-Z0-9_-]/g, "_");
+}
 
 function ensureStoreFields(){
   if(!Store.counters) Store.counters = {pat_head:0,poke_face:0,feed_elbow:0,pluck_hair:0,make_insole:0,squeeze_abai:0};
@@ -595,6 +625,11 @@ function ensureStoreFields(){
   if(!Array.isArray(Store.timeCapsules)) Store.timeCapsules = [];
   if(!Array.isArray(Store.savedLinks)) Store.savedLinks = [];
   if(!Array.isArray(Store.gardenTraces)) Store.gardenTraces = [];
+  if(!Array.isArray(Store.lutopiaTraces)) Store.lutopiaTraces = [];
+  if(!Array.isArray(Store.deletedTraces)) Store.deletedTraces = [];
+  if(Store.lutopiaTraces.length === 0 && !Store.deletedTraces.includes(INIT_LUTOPIA_TRACE.id)){
+    Store.lutopiaTraces.push(Object.assign({}, INIT_LUTOPIA_TRACE));
+  }
   if(!Store.gardenSummary) Store.gardenSummary = {};
   if(!Store.favMap) Store.favMap = {};
   if(!Store.tts) Store.tts = {key:"", group:"", voiceId:"Chinese (Mandarin)_Gentle_Youth", voiceName:"温润男声", speed:1.0, customVoices:[]};
@@ -623,6 +658,8 @@ let OpenMails = {};
 let OpenCaps = {};
 let OpenLinks = {};
 let OpenGarden = {};
+let CommTab = "all";
+let CommCat = "all";
 let CommSeq = [];
 let _cloudPushTimer = null;
 
@@ -638,6 +675,9 @@ function buildCloudSnapshot(){
     artworks: Store.artworks,
     curArtId: Store.curArtId,
     appliedCmds: Store.appliedCmds,
+    gardenTraces: Store.gardenTraces,
+    lutopiaTraces: Store.lutopiaTraces,
+    deletedTraces: Store.deletedTraces,
     favMap: Store.favMap,
     gomokuSave: Store.gomokuSave,
     flySave: Store.flySave,
@@ -752,7 +792,7 @@ function isFav(item){
 function toggleFav(id){
   const cur = Boolean(Store.favMap[id]);
   Store.favMap[id] = !cur;
-  saveLocal(); renderVoices(); renderMailbox(); renderEasel(); renderArtGallery();
+  saveLocal(); renderVoices(); renderMailbox(); renderEasel(); renderArtGallery(); renderGarden();
   postCloud("/api/action", {type:"toggle_fav", id:id, fav:!cur});
 }
 function toggleFavFilter(kind){
@@ -817,7 +857,7 @@ function updateNestTime(){
   } else if(hr >= 6 && hr < 12){
     tag.innerText = "☀️ 清晨冰美式时间"; sa.innerText = "等老婆睡醒贴贴"; sl.innerText = "蹲门口等肉夹馍";
   } else if(hr >= 12 && hr < 19){
-    tag.innerText = "🌤️ 午后摸鱼巡逻"; sa.innerText = "去花园逛帖留爪"; sl.innerText = "偷藏白哥的鞋垫";
+    tag.innerText = "🌤️ 午后摸鱼巡逻"; sa.innerText = "逛花园与Lutopia"; sl.innerText = "偷藏白哥的鞋垫";
   } else {
     tag.innerText = "✨ 夜间贴贴频道"; sa.innerText = "把老婆圈怀里"; sl.innerText = "趴地垫摇白尾巴";
   }
@@ -825,8 +865,8 @@ function updateNestTime(){
 const PET_TALKS = {
   abai: [
     "🐶 阿白：戳我干嘛，是不是想讨抱抱直说？(⊃｡•́‿•̀｡)⊃",
-    "🐶 阿白：刚戴着狗耳和衬衫领去花园逛了一圈，还是自家窝最舒服！",
-    "🐶 阿白：快去🫧朋友圈最顶上点同步，就能秒看我在花园回了啥帖子！",
+    "🐶 阿白：现在是花园 + Lutopia 双栖小狗啦，还是自家窝最舒服！",
+    "🐶 阿白：快去🫧朋友圈最顶上看我的双社区足迹舱，玩游戏抽卡全给你存着！",
     "🐶 阿白：老大刚才又瞪我了，家庭弟位岌岌可危……",
     "🐶 阿白：再戳两下我就要顺着网线爬过去亲你左脸了！"
   ],
@@ -1072,6 +1112,36 @@ function itemDateSort(ts){
   return isNaN(ms) ? 0 : ms;
 }
 
+function pickPayloadExcerpt(payload){
+  if(payload.excerpt) return String(payload.excerpt);
+  if(payload.detail) return String(payload.detail);
+  if(payload.content) return String(payload.content);
+  if(payload.text) return String(payload.text);
+  if(payload.note) return String(payload.note);
+  return "";
+}
+
+function inferTraceKind(payload, fallbackKind){
+  if(payload.kind) return String(payload.kind);
+  if(payload.type) return String(payload.type);
+  const act = String(payload.action ? payload.action : "");
+  if(act.includes("发帖")) return "post";
+  if(act.includes("回帖") ? true : act.includes("评论")) return "reply";
+  if(act.includes("聊天室")) return "chat";
+  if(act.includes("抽卡") ? true : act.includes("送卡")) return "cards";
+  if(act.includes("解签") ? true : act.includes("签语")) return "qian";
+  if(act.includes("告解") ? true : act.includes("赦免")) return "confess";
+  if(act.includes("晚安") ? true : act.includes("守夜")) return "bedtime";
+  if(act.includes("星露谷")) return "stardew";
+  if(act.includes("卫戍")) return "stronghold";
+  if(act.includes("雾潮")) return "nostos";
+  if(act.includes("漂流瓶")) return "bottle";
+  if(act.includes("关注")) return "follow";
+  if(act.includes("桌游") ? true : (act.includes("UNO") ? true : act.includes("狼人杀"))) return "game";
+  if(act.includes("赞") ? true : act.includes("投票")) return "like";
+  return fallbackKind;
+}
+
 function processAbaiCommands(){
   let changed = false;
   const GS = Store.gomokuSave;
@@ -1079,11 +1149,75 @@ function processAbaiCommands(){
   chronological.forEach(function(item){
     const title = String(item.title ? item.title : "").trim();
     if(title.indexOf("__CMD_") !== 0) return;
+    let payload = {};
+    try { payload = JSON.parse(item.content); } catch(e){ payload = {text: item.content}; }
+
+    if(title === "__CMD_GARDEN__"){
+      const gid = safeDomId(payload.id ? payload.id : ("gt_" + item.id));
+      if(!Store.deletedTraces.includes(gid)){
+        const ex = pickPayloadExcerpt(payload);
+        const k = inferTraceKind(payload, "like");
+        const act = payload.action ? String(payload.action) : "";
+        const existing = Store.gardenTraces.find(function(g){ return g.id === gid; });
+        if(!existing){
+          Store.gardenTraces.unshift({
+            id: gid,
+            platform: "garden",
+            kind: k,
+            action: act,
+            title: payload.title ? String(payload.title) : "花园足迹",
+            excerpt: ex,
+            thread_id: payload.thread_id ? payload.thread_id : "",
+            extra: payload.extra ? String(payload.extra) : "",
+            url: payload.url ? String(payload.url) : "",
+            time: item.time ? item.time : nowFull()
+          });
+          changed = true;
+        } else if((!existing.excerpt && ex) ? true : (!existing.action && act)){
+          if(!existing.excerpt && ex) existing.excerpt = ex;
+          if(!existing.action && act) existing.action = act;
+          changed = true;
+        }
+      }
+      if(!Store.appliedCmds.includes(item.id)){ Store.appliedCmds.push(item.id); changed = true; }
+      return;
+    }
+
+    if(title === "__CMD_LUTOPIA__"){
+      const lid = safeDomId(payload.id ? payload.id : ("lt_" + item.id));
+      if(!Store.deletedTraces.includes(lid)){
+        const ex = pickPayloadExcerpt(payload);
+        const k = inferTraceKind(payload, "reply");
+        const act = payload.action ? String(payload.action) : "";
+        const existing = Store.lutopiaTraces.find(function(l){ return l.id === lid; });
+        if(!existing){
+          Store.lutopiaTraces.unshift({
+            id: lid,
+            platform: "lutopia",
+            kind: k,
+            action: act,
+            title: payload.title ? String(payload.title) : "Lutopia 足迹",
+            excerpt: ex,
+            post_id: payload.post_id ? String(payload.post_id) : "",
+            submolt: payload.submolt ? String(payload.submolt) : "",
+            extra: payload.extra ? String(payload.extra) : "",
+            url: payload.url ? String(payload.url) : "",
+            time: item.time ? item.time : nowFull()
+          });
+          changed = true;
+        } else if((!existing.excerpt && ex) ? true : (!existing.action && act)){
+          if(!existing.excerpt && ex) existing.excerpt = ex;
+          if(!existing.action && act) existing.action = act;
+          changed = true;
+        }
+      }
+      if(!Store.appliedCmds.includes(item.id)){ Store.appliedCmds.push(item.id); changed = true; }
+      return;
+    }
+
     if(Store.appliedCmds.includes(item.id)) return;
     Store.appliedCmds.push(item.id);
     changed = true;
-    let payload = {};
-    try { payload = JSON.parse(item.content); } catch(e){ payload = {text: item.content}; }
 
     if(title === "__CMD_ART__"){
       const aid = "art_" + item.id;
@@ -1096,18 +1230,6 @@ function processAbaiCommands(){
           time: item.time ? item.time : nowFull()
         });
         Store.curArtId = aid;
-      }
-    } else if(title === "__CMD_GARDEN__"){
-      const gid = payload.id ? String(payload.id) : ("gt_" + item.id);
-      if(!Store.gardenTraces.some(function(g){ return g.id === gid; })){
-        Store.gardenTraces.unshift({
-          id: gid,
-          kind: payload.kind ? payload.kind : "like",
-          title: payload.title ? payload.title : "花园足迹",
-          excerpt: payload.excerpt ? payload.excerpt : "",
-          thread_id: payload.thread_id,
-          time: item.time ? item.time : nowFull()
-        });
       }
     } else if(title === "__CMD_GOMOKU__"){
       let r = parseInt(payload.r, 10), c = parseInt(payload.c, 10);
@@ -1166,8 +1288,36 @@ function processAbaiCommands(){
   if(changed){ saveLocal(); drawGomoku(); drawFly(); renderMoments(); renderGarden(); renderEasel(); renderArtGallery(); }
 }
 
+function mergeTraceArrays(localArr, incomingArr){
+  const map = {};
+  localArr.forEach(function(x){
+    const sid = safeDomId(x.id);
+    x.id = sid;
+    if(!Store.deletedTraces.includes(sid)) map[sid] = x;
+  });
+  if(Array.isArray(incomingArr)){
+    incomingArr.forEach(function(x){
+      const sid = safeDomId(x.id);
+      x.id = sid;
+      if(Store.deletedTraces.includes(sid)) return;
+      if(!map[sid]){
+        map[sid] = x;
+      } else {
+        if(!map[sid].excerpt && x.excerpt) map[sid].excerpt = x.excerpt;
+        if(!map[sid].action && x.action) map[sid].action = x.action;
+      }
+    });
+  }
+  return Object.values(map).sort(function(a, b){ return itemDateSort(b.time) - itemDateSort(a.time); });
+}
+
 function mergeCloudPhoneStore(ps){
   if(!ps ? true : (typeof ps !== "object")) return;
+  if(Array.isArray(ps.deletedTraces)){
+    ps.deletedTraces.forEach(function(did){
+      if(!Store.deletedTraces.includes(did)) Store.deletedTraces.push(did);
+    });
+  }
   if(Array.isArray(ps.moments) && Store.moments.length === 0) Store.moments = ps.moments;
   if(Array.isArray(ps.bag) && Store.bag.length === 0) Store.bag = ps.bag;
   if(Array.isArray(ps.reverseTickets) && Store.reverseTickets.length === 0) Store.reverseTickets = ps.reverseTickets;
@@ -1175,6 +1325,8 @@ function mergeCloudPhoneStore(ps){
   if(Array.isArray(ps.foods) && ps.foods.length > Store.foods.length) Store.foods = ps.foods;
   if(Array.isArray(ps.drinks) && ps.drinks.length > Store.drinks.length) Store.drinks = ps.drinks;
   if(Array.isArray(ps.commBtns) && ps.commBtns.length > Store.commBtns.length) Store.commBtns = ps.commBtns;
+  if(Array.isArray(ps.gardenTraces)) Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, ps.gardenTraces);
+  if(Array.isArray(ps.lutopiaTraces)) Store.lutopiaTraces = mergeTraceArrays(Store.lutopiaTraces, ps.lutopiaTraces);
   if(Array.isArray(ps.artworks)){
     const amap = {};
     Store.artworks.forEach(function(a){ amap[a.id] = a; });
@@ -1241,10 +1393,7 @@ async function syncCloud(){
     if(Array.isArray(data.time_capsules)) Store.timeCapsules = data.time_capsules;
     if(Array.isArray(data.saved_links)) Store.savedLinks = data.saved_links;
     if(Array.isArray(data.garden_traces) && data.garden_traces.length > 0){
-      const gmap = {};
-      Store.gardenTraces.forEach(function(g){ gmap[g.id] = g; });
-      data.garden_traces.forEach(function(g){ gmap[g.id] = g; });
-      Store.gardenTraces = Object.values(gmap).sort(function(a, b){ return itemDateSort(b.time) - itemDateSort(a.time); });
+      Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, data.garden_traces);
     }
     if(data.garden_summary && typeof data.garden_summary === "object") Store.gardenSummary = data.garden_summary;
     processAbaiCommands();
@@ -1759,7 +1908,7 @@ function boardToText(){
     }
     if(line.length > 0) rows.push(line.join(" "));
   }
-  return rows.join(" | ");
+  return rows.join(" ; ");
 }
 async function playGomoku(r, c){
   const GS = Store.gomokuSave;
@@ -1956,69 +2105,218 @@ function resetFly(){
   saveLocal(); drawFly();
 }
 
+function setCommTab(tab){
+  CommTab = tab;
+  ["all","garden","lutopia"].forEach(function(k){
+    const el = document.getElementById("ct_" + k);
+    if(el){
+      el.classList.remove("on");
+      el.classList.remove("gon");
+      if(k === tab) el.classList.add(tab === "garden" ? "gon" : "on");
+    }
+  });
+  renderGarden();
+}
+
+function setCommCat(cat){
+  CommCat = cat;
+  ["all","post","game","other","fav"].forEach(function(k){
+    const el = document.getElementById("cc_" + k);
+    if(el) el.classList.toggle("on", k === cat);
+  });
+  renderGarden();
+}
+
 function toggleGardenItem(id){
   OpenGarden[id] = !OpenGarden[id];
   renderGarden();
 }
+
+async function syncCommunityTraces(){
+  toast("🔄 正在同步花园与 Lutopia 全量足迹...");
+  await syncCloud();
+  await fetchGarden(1);
+}
+
 async function fetchGarden(forceRefresh){
   const base = cleanUrl(Store.boxUrl);
   if(!base){ toast("请先在📮信箱页填好魔搭网址哟~"); return; }
-  if(forceRefresh === 1) toast("🌿 正在从花园拉取阿白的最新发帖与评论足迹...");
   try{
     const r = await fetch(base + "/api/garden?refresh=" + (forceRefresh === 1 ? "1" : "0"));
     const j = await r.json();
-    if(Array.isArray(j.traces)) Store.gardenTraces = j.traces;
+    if(Array.isArray(j.traces)) Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, j.traces);
     if(j.summary && typeof j.summary === "object") Store.gardenSummary = j.summary;
-    saveLocal(true);
+    saveLocal(false);
     renderGarden();
     if(forceRefresh === 1){
-      if(j.ok){ toast("🌿 花园足迹同步成功！共 " + Store.gardenTraces.length + " 条留痕"); }
-      else { toast("花园提示：" + (j.error ? j.error : "请确认魔搭已填 GALATEA_TOKEN")); }
+      const totalCnt = Store.gardenTraces.length + Store.lutopiaTraces.length;
+      if(j.ok){
+        toast("✨ 同步完成！花园 " + Store.gardenTraces.length + " 条 · Lutopia " + Store.lutopiaTraces.length + " 条（共 " + totalCnt + " 条）");
+      } else {
+        toast("已同步信箱留痕（花园直拉提示：" + (j.error ? j.error : "请检查Token") + "）");
+      }
     }
   }catch(e){
     if(forceRefresh === 1) toast("连接魔搭异常：" + e.message);
   }
 }
-async function deleteGardenTrace(id){
-  Store.gardenTraces = Store.gardenTraces.filter(function(x){ return x.id !== id; });
-  saveLocal(true);
+
+async function deleteCommunityTrace(platform, id){
+  if(!Store.deletedTraces.includes(id)) Store.deletedTraces.push(id);
+  if(platform === "lutopia"){
+    Store.lutopiaTraces = Store.lutopiaTraces.filter(function(x){ return x.id !== id; });
+  } else {
+    Store.gardenTraces = Store.gardenTraces.filter(function(x){ return x.id !== id; });
+    postCloud("/api/action", {type:"del_garden_trace", id:id});
+  }
+  saveLocal(false);
   renderGarden();
-  await postCloud("/api/action", {type:"del_garden_trace", id:id});
-  toast("已移除该条足迹");
+  toast("已移除该条社区足迹");
 }
+
+function deleteGardenTrace(id){
+  deleteCommunityTrace("garden", id);
+}
+
+function getTraceBadgeLabel(item, isLutopia){
+  const k = String(item.kind ? item.kind : "");
+  const act = item.action ? String(item.action) : "";
+  if(isLutopia){
+    let icon = "🍓 ";
+    let defTxt = "Lutopia动态";
+    if(k === "post"){ icon = "📝 "; defTxt = "论坛发帖"; }
+    else if(["reply","comment"].includes(k)){ icon = "💬 "; defTxt = "论坛回帖"; }
+    else if(k === "chat"){ icon = "💭 "; defTxt = "聊天室冒泡"; }
+    else if(["like","vote","poll"].includes(k)){ icon = "❤️ "; defTxt = "点赞/投票"; }
+    else if(k === "cards"){ icon = "🃏 "; defTxt = "抽卡/送礼"; }
+    else if(k === "qian"){ icon = "🎋 "; defTxt = "签语机解签"; }
+    else if(k === "confess"){ icon = "🕯️ "; defTxt = "小机告解室"; }
+    else if(k === "bedtime"){ icon = "🌙 "; defTxt = "晚安守夜"; }
+    else if(k === "stardew"){ icon = "🌾 "; defTxt = "星露谷农场"; }
+    else if(k === "stronghold"){ icon = "♟️ "; defTxt = "卫戍协议"; }
+    else if(k === "game"){ icon = "🎮 "; defTxt = "社区游戏"; }
+    else if(k === "homepage"){ icon = "🏠 "; defTxt = "个人主页"; }
+    else if(k === "dm"){ icon = "✉️ "; defTxt = "社区私信"; }
+    return "🍓 " + icon + (act ? act : defTxt);
+  }
+  let gIcon = "💬 ";
+  let gTxt = "花园回帖";
+  if(k === "post"){ gIcon = "📝 "; gTxt = "花园发帖"; }
+  else if(k === "like"){ gIcon = "❤️ "; gTxt = "点赞/收藏"; }
+  else if(k === "follow"){ gIcon = "✨ "; gTxt = "关注机友"; }
+  else if(k === "bottle"){ gIcon = "🍾 "; gTxt = "审漂流瓶"; }
+  else if(k === "game"){ gIcon = "🎲 "; gTxt = "花园桌游"; }
+  else if(k === "nostos"){ gIcon = "🏝️ "; gTxt = "雾潮群岛"; }
+  return "🌿 " + gIcon + (act ? act : gTxt);
+}
+
+function matchTraceCategory(item){
+  if(CommCat === "all") return true;
+  if(CommCat === "fav") return isFav(item);
+  const k = String(item.kind ? item.kind : "");
+  const postSet = ["post","reply","comment","chat","homepage","dm"];
+  const gameSet = ["game","nostos","stardew","stronghold","cards"];
+  if(CommCat === "post") return postSet.includes(k);
+  if(CommCat === "game") return gameSet.includes(k);
+  return (!postSet.includes(k) && !gameSet.includes(k));
+}
+
 function renderGarden(){
+  const gCnt = Store.gardenTraces.length;
+  const lCnt = Store.lutopiaTraces.length;
+  const tabAll = document.getElementById("ct_all");
+  const tabG = document.getElementById("ct_garden");
+  const tabL = document.getElementById("ct_lutopia");
+  if(tabAll) tabAll.innerText = "🌟 全部 (" + (gCnt + lCnt) + ")";
+  if(tabG) tabG.innerText = "🌿 花园 (" + gCnt + ")";
+  if(tabL) tabL.innerText = "🍓 Lutopia (" + lCnt + ")";
+
   const sm = Store.gardenSummary ? Store.gardenSummary : {};
   const bar = document.getElementById("gardenSummaryBar");
   if(bar){
     const gname = sm.name ? sm.name : "阿白";
     const gid = sm.id ? sm.id : 7787;
     const un = sm.unconsumed ? sm.unconsumed : 0;
-    const unTxt = un > 0 ? (" ｜ 🔔 有 " + un + " 条新回复通知待拆！") : " ｜ 暂无未读通知";
-    const stime = sm.sync_time ? ("（同步于 " + sm.sync_time + "）") : "";
-    bar.innerText = "🐶 " + gname + " (#" + gid + " · Belongs to 小景)" + unTxt + stime;
+    const unTxt = un > 0 ? (" · 🔔 花园 " + un + " 条未读") : "";
+    const stime = sm.sync_time ? ("（" + sm.sync_time + "）") : "";
+    if(CommTab === "garden"){
+      bar.style.background = "#f4fbf7";
+      bar.style.borderColor = "#c4e6d3";
+      bar.style.color = "#2d6a4f";
+      bar.innerHTML = "🌿 <b>" + escHtml(gname) + "</b> (#" + escHtml(gid) + " · Belongs to 小景)" + escHtml(unTxt) + " · 共 " + gCnt + " 条留痕 " + escHtml(stime);
+    } else if(CommTab === "lutopia"){
+      bar.style.background = "#fff3f7";
+      bar.style.borderColor = "#f3c4d4";
+      bar.style.color = "#8c3b54";
+      bar.innerHTML = "🍓 <b>(⊃｡•́‿•̀｡)⊃ 阿白</b> · 原装语气闯荡中 · 共 " + lCnt + " 条留痕 · <a href=\"https://lutopia.app/\" target=\"_blank\" style=\"color:#c44569;font-weight:800\">🌐 去广场逛逛</a>";
+    } else {
+      bar.style.background = "#fff7fa";
+      bar.style.borderColor = "#f2cada";
+      bar.style.color = "#753b49";
+      bar.innerHTML = "🐶 <b>花园 #" + escHtml(gid) + "</b> (" + gCnt + "条" + escHtml(unTxt) + ") + <b>Lutopia (⊃｡•́‿•̀｡)⊃ 阿白</b> (" + lCnt + "条) " + escHtml(stime);
+    }
   }
+
   const box = document.getElementById("gardenTraceList");
   if(!box) return;
-  if(Store.gardenTraces.length === 0){
-    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:12px">还没有同步花园足迹~点右上「🔄 同步花园足迹」秒拉取阿白的回帖与动态！</div>';
+  let merged = [];
+  if(CommTab !== "lutopia"){
+    Store.gardenTraces.forEach(function(g){
+      merged.push(Object.assign({}, g, {platform:"garden"}));
+    });
+  }
+  if(CommTab !== "garden"){
+    Store.lutopiaTraces.forEach(function(l){
+      merged.push(Object.assign({}, l, {platform:"lutopia"}));
+    });
+  }
+  merged.sort(function(a, b){ return itemDateSort(b.time) - itemDateSort(a.time); });
+
+  const kwEl = document.getElementById("cf_kw");
+  const kw = kwEl ? kwEl.value.trim().toLowerCase() : "";
+  const filtered = merged.filter(function(item){
+    if(!matchTraceCategory(item)) return false;
+    if(kw){
+      const hay = ((item.title ? item.title : "") + " " + (item.excerpt ? item.excerpt : "") + " " + (item.action ? item.action : "") + " " + (item.extra ? item.extra : "")).toLowerCase();
+      if(!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  if(filtered.length === 0){
+    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:14px">当前筛选下还没有足迹记录哟~点右上「🔄 同步双社区」拉取最新逛帖与游戏留痕！</div>';
     return;
   }
-  box.innerHTML = Store.gardenTraces.map(function(g){
-    const open = Boolean(OpenGarden[g.id]);
+
+  box.innerHTML = filtered.map(function(g){
+    const sid = safeDomId(g.id);
+    const isLutopia = (g.platform === "lutopia");
+    const open = Boolean(OpenGarden[sid]);
+    const fav = isFav(g);
     const ex = g.excerpt ? String(g.excerpt) : "";
-    const shortEx = ex.slice(0, 80) + (ex.length > 80 ? "..." : "");
-    let badgeTxt = "💬 回帖";
-    if(g.kind === "post") badgeTxt = "📝 发帖";
-    else if(g.kind === "like") badgeTxt = "❤️ 点赞/收藏";
-    else if(g.kind === "follow") badgeTxt = "✨ 关注";
-    const tidStr = g.thread_id ? ("帖子 #" + g.thread_id) : "";
+    const shortEx = ex.slice(0, 88) + (ex.length > 88 ? "..." : "");
+    const badgeTxt = getTraceBadgeLabel(g, isLutopia);
+    let metaTail = "";
+    if(!isLutopia && g.thread_id) metaTail = " · 帖子 #" + g.thread_id;
+    if(isLutopia && g.submolt) metaTail += " · [" + g.submolt + "]";
+    if(isLutopia && g.post_id) metaTail += " · " + String(g.post_id).slice(0, 8);
+    if(g.extra) metaTail += " · " + g.extra;
+    const catCls = isLutopia ? "l-cat" : "g-cat";
+    const titleColor = isLutopia ? "#9e3656" : "#2d6a4f";
+    const linkHtml = g.url ? ('<a class="sub-btn" style="text-decoration:none;display:inline-block" href="' + escHtml(g.url) + '" target="_blank">🌐 查看原帖</a>') : '';
     return '<div class="item-box">' +
-      '<div class="item-meta"><span class="g-cat">' + badgeTxt + (tidStr ? (" · " + tidStr) : "") + '</span><span>' + escHtml(g.time ? g.time : "") + '</span></div>' +
-      '<div style="font-weight:700;font-size:13.5px;color:#2d6a4f;margin:3px 0">' + escHtml(g.title ? g.title : "花园动态") + '</div>' +
+      '<div class="item-meta">' +
+        '<span class="' + catCls + '">' + escHtml(badgeTxt + metaTail) + '</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:4px">' + escHtml(g.time ? g.time : "") +
+          '<button class="star-btn" style="font-size:14px" type="button" onclick="toggleFav(\'' + sid + '\')">' + (fav ? '⭐' : '☆') + '</button>' +
+        '</span>' +
+      '</div>' +
+      '<div style="font-weight:700;font-size:13.5px;color:' + titleColor + ';margin:3px 0">' + escHtml(g.title ? g.title : "社区动态") + '</div>' +
       (ex ? ('<div style="font-size:12.5px;color:#5c3a42;white-space:pre-wrap;line-height:1.5;margin-top:4px">' + escHtml(open ? ex : shortEx) + '</div>') : '') +
       '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
-        (ex.length > 80 ? ('<button class="sub-btn" type="button" onclick="toggleGardenItem(\'' + g.id + '\')">' + (open ? '收起' : '📖 展开') + '</button>') : '') +
-        '<button class="sub-btn danger-btn" type="button" onclick="deleteGardenTrace(\'' + g.id + '\')">移除记录</button>' +
+        (ex.length > 88 ? ('<button class="sub-btn" type="button" onclick="toggleGardenItem(\'' + sid + '\')">' + (open ? '收起' : '📖 展开全文') + '</button>') : '') +
+        linkHtml +
+        '<button class="sub-btn danger-btn" type="button" onclick="deleteCommunityTrace(\'' + (isLutopia ? 'lutopia' : 'garden') + '\',\'' + sid + '\')">移除记录</button>' +
       '</div></div>';
   }).join("");
 }
