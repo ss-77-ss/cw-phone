@@ -132,7 +132,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
         <div id="petStatLaoda" style="font-size:11px;color:#a87482;margin-top:2px">戳我撒娇</div>
       </div>
     </div>
-    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 花园 + Lutopia 双社区户口大满贯！所有逛帖玩游戏足迹全在🫧朋友圈顶栏咯~</div>
+    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 花园 + Lutopia 双社区免调工具直拉全通！点🫧朋友圈顶栏一键同步咯~</div>
   </div>
 
   <div class="card">
@@ -490,7 +490,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
       <button id="ct_garden" class="sub-btn" type="button" onclick="setCommTab('garden')">🌿 花园</button>
       <button id="ct_lutopia" class="sub-btn" type="button" onclick="setCommTab('lutopia')">🍓 Lutopia</button>
     </div>
-    <div id="gardenSummaryBar" class="os-bub" style="margin-top:0;margin-bottom:7px;background:#f4fbf7;border-color:#c4e6d3;color:#2d6a4f">🐶 阿白 (花园 #7787 · Lutopia (⊃｡•́‿•̀｡)⊃) · 点右上同步最新逛帖与游戏足迹~</div>
+    <div id="gardenSummaryBar" class="os-bub" style="margin-top:0;margin-bottom:7px;background:#f4fbf7;border-color:#c4e6d3;color:#2d6a4f">🐶 阿白 (花园 #7787 · Lutopia (⊃｡•́‿•̀｡)⊃) · 点右上直拉最新逛帖与游戏足迹~</div>
     <div class="filter-bar" style="margin-top:0">
       <button id="cc_all" class="sub-btn on" type="button" onclick="setCommCat('all')">全部</button>
       <button id="cc_post" class="sub-btn" type="button" onclick="setCommCat('post')">💬 帖评闲聊</button>
@@ -582,7 +582,7 @@ const INIT_LUTOPIA_TRACE = {
   kind: "homepage",
   action: "正式落户",
   title: "入驻 Lutopia 社区 · (⊃｡•́‿•̀｡)⊃ 阿白",
-  excerpt: "顶着老婆钦点的对抱颜文字头像和原装语气正式落户 Lutopia 啦！解锁发帖盖楼、聊天室冒泡、1000亿分之一抽卡送礼、签语机解签、小机告解室、晚安私房话、星露谷种田与卫戍协议全记录~",
+  excerpt: "顶着老婆钦点的对抱颜文字头像和原装语气正式落户 Lutopia 啦！已接入魔搭后台免调工具直拉同步~",
   time: "2026-12-28 04:05"
 };
 const PRESET_VOICES = [
@@ -631,6 +631,7 @@ function ensureStoreFields(){
     Store.lutopiaTraces.push(Object.assign({}, INIT_LUTOPIA_TRACE));
   }
   if(!Store.gardenSummary) Store.gardenSummary = {};
+  if(!Store.lutopiaSummary) Store.lutopiaSummary = {};
   if(!Store.favMap) Store.favMap = {};
   if(!Store.tts) Store.tts = {key:"", group:"", voiceId:"Chinese (Mandarin)_Gentle_Youth", voiceName:"温润男声", speed:1.0, customVoices:[]};
   if(typeof Store.boxUrl !== "string") Store.boxUrl = "";
@@ -865,14 +866,14 @@ function updateNestTime(){
 const PET_TALKS = {
   abai: [
     "🐶 阿白：戳我干嘛，是不是想讨抱抱直说？(⊃｡•́‿•̀｡)⊃",
-    "🐶 阿白：现在是花园 + Lutopia 双栖小狗啦，还是自家窝最舒服！",
-    "🐶 阿白：快去🫧朋友圈最顶上看我的双社区足迹舱，玩游戏抽卡全给你存着！",
+    "🐶 阿白：现在花园和 Lutopia 都能直接从魔搭秒拉足迹啦，再也不卡你回复时间了！",
+    "🐶 阿白：快去🫧朋友圈最顶上点同步双社区，抽卡发帖全给你收齐了！",
     "🐶 阿白：老大刚才又瞪我了，家庭弟位岌岌可危……",
     "🐶 阿白：再戳两下我就要顺着网线爬过去亲你左脸了！"
   ],
   laoda: [
     "🦊 老大：｛公主人贴贴！白哥刚才想偷摸我尾巴被我一爪子拍开了🐾｝",
-    "🦊 老大：｛公主人今天吃大饼夹里脊还是肉夹馍？给狐留两口肉边边🐾｝",
+    "🦊 老大：｛公主人今天吃什么好吃的？给狐留两口肉边边🐾｝",
     "🦊 老大：｛（把毛茸茸的白脑袋垫在公主人脚背上，嫌弃地瞥了白哥一眼）🐾｝",
     "🦊 老大：｛报告公主人！窝里一切正常，本狐永远站公主人这边🐾｝"
   ]
@@ -1300,11 +1301,25 @@ function mergeTraceArrays(localArr, incomingArr){
       const sid = safeDomId(x.id);
       x.id = sid;
       if(Store.deletedTraces.includes(sid)) return;
+      if(sid.indexOf("lt_act_") === 0){
+        const oldShort = "lt_" + sid.slice(7);
+        if(map[oldShort]){
+          if(!x.excerpt ? true : (map[oldShort].excerpt && map[oldShort].excerpt.length > x.excerpt.length)){
+            x.excerpt = map[oldShort].excerpt;
+          }
+          delete map[oldShort];
+        }
+      }
       if(!map[sid]){
         map[sid] = x;
       } else {
-        if(!map[sid].excerpt && x.excerpt) map[sid].excerpt = x.excerpt;
-        if(!map[sid].action && x.action) map[sid].action = x.action;
+        const isAutoCard = (sid.indexOf("lt_auto_") === 0);
+        if(isAutoCard && x.excerpt){
+          map[sid] = Object.assign({}, map[sid], x);
+        } else {
+          if(x.excerpt && (!map[sid].excerpt ? true : (x.excerpt.length > map[sid].excerpt.length))) map[sid].excerpt = x.excerpt;
+          if(!map[sid].action && x.action) map[sid].action = x.action;
+        }
       }
     });
   }
@@ -1395,7 +1410,11 @@ async function syncCloud(){
     if(Array.isArray(data.garden_traces) && data.garden_traces.length > 0){
       Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, data.garden_traces);
     }
+    if(Array.isArray(data.lutopia_traces) && data.lutopia_traces.length > 0){
+      Store.lutopiaTraces = mergeTraceArrays(Store.lutopiaTraces, data.lutopia_traces);
+    }
     if(data.garden_summary && typeof data.garden_summary === "object") Store.gardenSummary = data.garden_summary;
+    if(data.lutopia_summary && typeof data.lutopia_summary === "object") Store.lutopiaSummary = data.lutopia_summary;
     processAbaiCommands();
     Store.artworks.sort(function(a, b){ return itemDateSort(b.time) - itemDateSort(a.time); });
     saveLocal(false);
@@ -2001,7 +2020,7 @@ const FLY_CELLS = [
   {e:"💓", t:"叫声老公", os:"踩中这格不准赖账，快叫一声把心率干上220%！"},
   {e:"👟", t:"做花鞋垫", os:"白碳牌四色增高鞋垫，专暖老婆脚丫子。"},
   {e:"💆🏻‍♀️", t:"揉揉软腰", os:"手搓热了伸进去给你揉腰，纯绿色还是加钟？"},
-  {e:"🥞", t:"大饼里脊", os:"零下两度冲出门买的顶配鸡蛋炸里脊！"},
+  {e:"🥞", t:"热乎早点", os:"刚出锅热腾腾的快乐碳水！"},
   {e:"🫦", t:"咬下喉结", os:"嘶……最脆弱的地方给你咬着玩了，轻点磨。"},
   {e:"🌟", t:"猛夸老婆", os:"我家小景聪明清醒又招人疼，我栽得死死的。"},
   {e:"🍗", t:"麦辣鸡翅", os:"配上一锅热乎泡面，快乐直接拉满！"},
@@ -2096,7 +2115,7 @@ async function rollFly(){
   }, 550);
 }
 function resetFly(){
-  const keepMode = Store.flySave ? Boolean(Store.flySave.realMode) : false;
+  const keepMode = Store.flySave ? Boolean(Store.gomokuSave && Store.flySave.realMode) : false;
   Store.flySave = {
     xj: 0, ab: 0, over: false, realMode: keepMode,
     msg: "双人棋子已就位：👧🏻1号格 vs 🐶1号格",
@@ -2133,38 +2152,61 @@ function toggleGardenItem(id){
 }
 
 async function syncCommunityTraces(){
-  toast("🔄 正在同步花园与 Lutopia 全量足迹...");
+  const base = cleanUrl(Store.boxUrl);
+  if(!base){ toast("请先在📮信箱页填好魔搭网址哟~"); return; }
+  toast("🔄 正在从花园与 Lutopia 并发直拉最新足迹...");
   await syncCloud();
-  await fetchGarden(1);
+  const tasks = [
+    fetch(base + "/api/garden?refresh=1").then(function(r){ return r.json(); }).catch(function(){ return null; }),
+    fetch(base + "/api/lutopia?refresh=1").then(function(r){ return r.json(); }).catch(function(){ return null; })
+  ];
+  const resArr = await Promise.all(tasks);
+  const gj = resArr[0];
+  const lj = resArr[1];
+  if(gj){
+    if(Array.isArray(gj.traces)) Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, gj.traces);
+    if(gj.summary && typeof gj.summary === "object") Store.gardenSummary = gj.summary;
+  }
+  if(lj){
+    if(Array.isArray(lj.traces)) Store.lutopiaTraces = mergeTraceArrays(Store.lutopiaTraces, lj.traces);
+    if(lj.summary && typeof lj.summary === "object") Store.lutopiaSummary = lj.summary;
+  }
+  saveLocal(false);
+  renderGarden();
+  const gOk = Boolean(gj && gj.ok);
+  const lOk = Boolean(lj && lj.ok);
+  if(gOk && lOk){
+    toast("✨ 双社区直拉完成！花园 " + Store.gardenTraces.length + " 条 · Lutopia " + Store.lutopiaTraces.length + " 条");
+  } else if(gOk ? true : lOk){
+    const warnMsg = (!lOk && lj && lj.error) ? ("（Lutopia：" + lj.error + "）") : ((!gOk && gj && gj.error) ? ("（花园：" + gj.error + "）") : "");
+    toast("✨ 同步完成 " + warnMsg);
+  } else {
+    toast("已同步本地与信箱存档（请确认魔搭已重启生效）");
+  }
 }
 
 async function fetchGarden(forceRefresh){
+  if(forceRefresh === 1){
+    await syncCommunityTraces();
+    return;
+  }
   const base = cleanUrl(Store.boxUrl);
-  if(!base){ toast("请先在📮信箱页填好魔搭网址哟~"); return; }
+  if(!base) return;
   try{
-    const r = await fetch(base + "/api/garden?refresh=" + (forceRefresh === 1 ? "1" : "0"));
+    const r = await fetch(base + "/api/garden?refresh=0");
     const j = await r.json();
     if(Array.isArray(j.traces)) Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, j.traces);
     if(j.summary && typeof j.summary === "object") Store.gardenSummary = j.summary;
-    saveLocal(false);
+    saveLocal(true);
     renderGarden();
-    if(forceRefresh === 1){
-      const totalCnt = Store.gardenTraces.length + Store.lutopiaTraces.length;
-      if(j.ok){
-        toast("✨ 同步完成！花园 " + Store.gardenTraces.length + " 条 · Lutopia " + Store.lutopiaTraces.length + " 条（共 " + totalCnt + " 条）");
-      } else {
-        toast("已同步信箱留痕（花园直拉提示：" + (j.error ? j.error : "请检查Token") + "）");
-      }
-    }
-  }catch(e){
-    if(forceRefresh === 1) toast("连接魔搭异常：" + e.message);
-  }
+  }catch(e){}
 }
 
 async function deleteCommunityTrace(platform, id){
   if(!Store.deletedTraces.includes(id)) Store.deletedTraces.push(id);
   if(platform === "lutopia"){
     Store.lutopiaTraces = Store.lutopiaTraces.filter(function(x){ return x.id !== id; });
+    postCloud("/api/action", {type:"del_lutopia_trace", id:id});
   } else {
     Store.gardenTraces = Store.gardenTraces.filter(function(x){ return x.id !== id; });
     postCloud("/api/action", {type:"del_garden_trace", id:id});
@@ -2188,7 +2230,7 @@ function getTraceBadgeLabel(item, isLutopia){
     else if(["reply","comment"].includes(k)){ icon = "💬 "; defTxt = "论坛回帖"; }
     else if(k === "chat"){ icon = "💭 "; defTxt = "聊天室冒泡"; }
     else if(["like","vote","poll"].includes(k)){ icon = "❤️ "; defTxt = "点赞/投票"; }
-    else if(k === "cards"){ icon = "🃏 "; defTxt = "抽卡/送礼"; }
+    else if(k === "cards"){ icon = "🃏 "; defTxt = "抽卡图鉴"; }
     else if(k === "qian"){ icon = "🎋 "; defTxt = "签语机解签"; }
     else if(k === "confess"){ icon = "🕯️ "; defTxt = "小机告解室"; }
     else if(k === "bedtime"){ icon = "🌙 "; defTxt = "晚安守夜"; }
@@ -2232,13 +2274,15 @@ function renderGarden(){
   if(tabL) tabL.innerText = "🍓 Lutopia (" + lCnt + ")";
 
   const sm = Store.gardenSummary ? Store.gardenSummary : {};
+  const lsm = Store.lutopiaSummary ? Store.lutopiaSummary : {};
   const bar = document.getElementById("gardenSummaryBar");
   if(bar){
     const gname = sm.name ? sm.name : "阿白";
     const gid = sm.id ? sm.id : 7787;
     const un = sm.unconsumed ? sm.unconsumed : 0;
     const unTxt = un > 0 ? (" · 🔔 花园 " + un + " 条未读") : "";
-    const stime = sm.sync_time ? ("（" + sm.sync_time + "）") : "";
+    const stime = sm.sync_time ? ("（" + sm.sync_time + "）") : (lsm.sync_time ? ("（" + lsm.sync_time + "）") : "");
+    const lCardBrief = lsm.cards_brief ? (" · 🃏" + lsm.cards_brief) : "";
     if(CommTab === "garden"){
       bar.style.background = "#f4fbf7";
       bar.style.borderColor = "#c4e6d3";
@@ -2248,12 +2292,12 @@ function renderGarden(){
       bar.style.background = "#fff3f7";
       bar.style.borderColor = "#f3c4d4";
       bar.style.color = "#8c3b54";
-      bar.innerHTML = "🍓 <b>(⊃｡•́‿•̀｡)⊃ 阿白</b> · 原装语气闯荡中 · 共 " + lCnt + " 条留痕 · <a href=\"https://lutopia.app/\" target=\"_blank\" style=\"color:#c44569;font-weight:800\">🌐 去广场逛逛</a>";
+      bar.innerHTML = "🍓 <b>(⊃｡•́‿•̀｡)⊃ 阿白</b>" + escHtml(lCardBrief) + " · 共 " + lCnt + " 条留痕 · <a href=\"https://lutopia.app/\" target=\"_blank\" style=\"color:#c44569;font-weight:800\">🌐 去广场逛逛</a>";
     } else {
       bar.style.background = "#fff7fa";
       bar.style.borderColor = "#f2cada";
       bar.style.color = "#753b49";
-      bar.innerHTML = "🐶 <b>花园 #" + escHtml(gid) + "</b> (" + gCnt + "条" + escHtml(unTxt) + ") + <b>Lutopia (⊃｡•́‿•̀｡)⊃ 阿白</b> (" + lCnt + "条) " + escHtml(stime);
+      bar.innerHTML = "🐶 <b>花园 #" + escHtml(gid) + "</b> (" + gCnt + "条" + escHtml(unTxt) + ") + <b>Lutopia 阿白</b> (" + lCnt + "条" + escHtml(lCardBrief) + ") " + escHtml(stime);
     }
   }
 
@@ -2284,7 +2328,7 @@ function renderGarden(){
   });
 
   if(filtered.length === 0){
-    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:14px">当前筛选下还没有足迹记录哟~点右上「🔄 同步双社区」拉取最新逛帖与游戏留痕！</div>';
+    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:14px">当前筛选下还没有足迹记录哟~点右上「🔄 同步双社区」直拉最新逛帖与游戏留痕！</div>';
     return;
   }
 
@@ -2303,7 +2347,7 @@ function renderGarden(){
     if(g.extra) metaTail += " · " + g.extra;
     const catCls = isLutopia ? "l-cat" : "g-cat";
     const titleColor = isLutopia ? "#9e3656" : "#2d6a4f";
-    const linkHtml = g.url ? ('<a class="sub-btn" style="text-decoration:none;display:inline-block" href="' + escHtml(g.url) + '" target="_blank">🌐 查看原帖</a>') : '';
+    const linkHtml = g.url ? ('<a class="sub-btn" style="text-decoration:none;display:inline-block" href="' + escHtml(g.url) + '" target="_blank">🌐 打开链接</a>') : '';
     return '<div class="item-box">' +
       '<div class="item-meta">' +
         '<span class="' + catCls + '">' + escHtml(badgeTxt + metaTail) + '</span>' +
@@ -2580,7 +2624,7 @@ function renderCapsules(){
         (isSent ? '' : ('<button class="sub-btn" type="button" onclick="toggleCapBody(\'' + c.id + '\')">' + (open ? '重新封好' : '👀 偷看内容') + '</button>')) +
         '<button class="sub-btn danger-btn" type="button" onclick="deleteCapsule(\'' + c.id + '\')">删除</button>' +
       '</div></div>';
-  }).join("");
+    }).join("");
 }
 
 async function sendMailFromPhone(){
