@@ -32,7 +32,7 @@ body{padding-bottom:80px}
 .comm-tabs{display:flex;gap:6px;margin-bottom:8px;width:100%}
 .comm-tabs .sub-btn{flex:1;min-width:0;text-align:center;padding:7px 4px;font-size:12px}
 .scroll-y-box{max-height:275px;overflow-y:auto;overflow-x:hidden;padding-right:3px;-webkit-overflow-scrolling:touch}
-.scroll-y-tall{max-height:410px;overflow-y:auto;overflow-x:hidden;padding-right:3px;-webkit-overflow-scrolling:touch}
+.scroll-y-tall{max-height:430px;overflow-y:auto;overflow-x:hidden;padding-right:3px;-webkit-overflow-scrolling:touch}
 .scroll-y-box::-webkit-scrollbar,.scroll-y-tall::-webkit-scrollbar,.art-grid::-webkit-scrollbar{width:4px;height:5px}
 .scroll-y-box::-webkit-scrollbar-thumb,.scroll-y-tall::-webkit-scrollbar-thumb,.art-grid::-webkit-scrollbar-thumb{background:#f0bfd0;border-radius:6px}
 input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px;border:1.5px solid #f2cdd8;background:#fffafb;color:#5c3a42;font-size:13px;margin-bottom:7px;outline:none}
@@ -52,6 +52,9 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 .v-cat{background:#fde6ed;color:#b85672;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px}
 .g-cat{background:#e9f6ee;color:#2d7a53;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px}
 .l-cat{background:#ffe6ef;color:#c44569;padding:2px 8px;border-radius:10px;font-weight:700;font-size:11px}
+.who-xj{background:#fff0f6;color:#c94a72;border:1px solid #f3bfd0;padding:1px 7px;border-radius:9px;font-weight:800;font-size:11px;display:inline-block}
+.who-ab{background:#f2f8ff;color:#4675ad;border:1px solid #c7ddf7;padding:1px 7px;border-radius:9px;font-weight:800;font-size:11px;display:inline-block}
+.who-both{background:linear-gradient(135deg,#fff0f6,#eef7ff);color:#8a496b;border:1px solid #e6c6dc;padding:1px 7px;border-radius:9px;font-weight:800;font-size:11px;display:inline-block}
 .v-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .v-bar{display:inline-flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f7b7c9,#eb8fa8);color:#fff;border-radius:18px 18px 18px 5px;padding:8px 13px;min-width:110px;max-width:210px;cursor:pointer;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(223,118,147,0.22);user-select:none}
 .v-bar.playing{background:linear-gradient(135deg,#df7693,#c95978);animation:pulse 1.1s infinite}
@@ -69,7 +72,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 .nav-item.active{color:#d96b8a;font-weight:800}
 .nav-icon{font-size:17px;display:block;margin-bottom:2px}
 .item-box{background:#fff8fa;border:1px dashed #efb8c8;border-radius:12px;padding:10px 11px;margin-bottom:8px;font-size:13px;word-break:break-word}
-.item-meta{font-size:11px;color:#a87986;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.item-meta{font-size:11px;color:#a87986;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .os-bub{background:#fff2f6;border:1.5px solid #f2c2d1;border-radius:12px;padding:8px 11px;font-size:12.5px;color:#753b49;margin:7px 0;font-weight:600;line-height:1.45;word-break:break-word}
 .board-11{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;background:#e6b8c5;padding:4px;border-radius:10px;margin-top:7px}
 .cell{aspect-ratio:1;background:#fff7f9;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;border-radius:3px;position:relative;min-width:0}
@@ -105,6 +108,13 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 .art-mini-svg svg{max-width:100%;max-height:90px;width:auto;height:auto}
 .lnk-thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:3px}
 .lnk-thumbs img{height:68px;width:auto;border-radius:8px;border:1px solid #f3cad6;object-fit:cover}
+.photo-card{background:#fff9fb;border:1.5px solid #f4cedb;border-radius:15px;padding:11px;margin-bottom:11px}
+.photo-img-wrap{background:#fffdf9;border:1px dashed #efb8c8;border-radius:12px;padding:6px;text-align:center;overflow:hidden;cursor:pointer}
+.photo-img-wrap img{max-width:100%;max-height:240px;width:auto;height:auto;border-radius:9px;display:inline-block;object-fit:contain;transition:max-height .2s}
+.photo-img-wrap.zoom img{max-height:none;width:100%}
+.p-note-box{background:#ffffff;border:1px solid #f5d6e0;border-radius:10px;padding:8px 10px;margin-top:7px;font-size:12.5px;line-height:1.5;word-break:break-word}
+.p-note-ab{background:#f7fbff;border-color:#d5e6fa}
+.p-note-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -132,7 +142,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
         <div id="petStatLaoda" style="font-size:11px;color:#a87482;margin-top:2px">戳我撒娇</div>
       </div>
     </div>
-    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 花园 + Lutopia 双社区免调工具直拉全通！点🫧朋友圈顶栏一键同步咯~</div>
+    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 双人社区动态 + 画板私密相册全升级好啦！快去🎨画板和🫧朋友圈看看~</div>
   </div>
 
   <div class="card">
@@ -266,6 +276,25 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
     </div>
     <div id="artGallery" class="art-grid"></div>
   </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>📸 小景 & 阿白的私密相册</span>
+      <div style="display:flex;gap:5px;align-items:center">
+        <span id="photoCountTag" style="font-size:11.5px;color:#a87986">共 0 张</span>
+        <button class="sub-btn" type="button" onclick="syncCloud()">🔄 同步云相册</button>
+      </div>
+    </div>
+    <div style="font-size:11.5px;color:#9e6372;margin-bottom:7px">上传照片自动压缩并同步至 GitHub 私密相册备份，小景与阿白两栏注释你均可随时编辑~</div>
+    <input id="albumInitNote" placeholder="可先写一句你的照片注释（上传后也能随时改）...">
+    <input id="albumFileIn" type="file" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
+    <button class="main-btn" type="button" onclick="document.getElementById('albumFileIn').click()">📷 从手机选图片上传</button>
+    <div class="filter-bar" style="margin-top:9px">
+      <input id="pf_kw" type="text" placeholder="🔍 搜小景或阿白的照片注释..." oninput="renderPhotoAlbum()">
+      <button class="sub-btn" type="button" onclick="document.getElementById('pf_kw').value='';renderPhotoAlbum()">全部</button>
+    </div>
+    <div id="photoAlbumList" style="margin-top:9px"></div>
+  </div>
 </div>
 
 <div id="p5" class="page">
@@ -330,7 +359,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
       <span>📦 全量存档导入 / 导出备份箱</span>
       <button class="sub-btn" type="button" onclick="toggleMenuEdit('backupBoxWrap')">文本恢复</button>
     </div>
-    <div style="font-size:11.5px;color:#9e6372">已开启全模块自动云同步！也可随时手动导出本地文件留念：</div>
+    <div style="font-size:11.5px;color:#9e6372">已开启全模块自动云同步！也可随时手动导出本地文件（含相册图片）留念：</div>
     <div class="dual-row">
       <button class="sub-btn" type="button" onclick="exportBackupFile()">📤 导出存档文件</button>
       <button class="sub-btn" type="button" onclick="document.getElementById('impFileIn').click()">📥 导入存档文件</button>
@@ -482,22 +511,55 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 <div id="p4" class="page">
   <div class="card">
     <div class="card-title">
-      <span>🌿 & 🍓 阿白的双社区足迹</span>
-      <button class="sub-btn ok-btn" type="button" onclick="syncCommunityTraces()">🔄 同步双社区</button>
+      <span>🌿 & 🍓 小景 & 阿白的双社区足迹</span>
+      <div style="display:flex;gap:5px">
+        <button class="sub-btn" type="button" onclick="toggleMenuEdit('manualTraceBox')">✍️ 随手记</button>
+        <button class="sub-btn ok-btn" type="button" onclick="syncCommunityTraces()">🔄 同步双社区</button>
+      </div>
     </div>
+
+    <div id="manualTraceBox" style="display:none;background:#fff7fa;border:1px dashed #efb8c8;border-radius:12px;padding:9px;margin-bottom:9px">
+      <div style="font-size:11.5px;color:#9e6372;margin-bottom:6px;font-weight:600">📌 随手补记一条足迹（如看漂流瓶、观战桌游、给外人点赞等，随时可删）：</div>
+      <div class="row-add" style="margin-top:0;margin-bottom:7px">
+        <select id="mtPlatSel" style="margin-bottom:0;flex:1">
+          <option value="garden">🌿 花园 (Garden)</option>
+          <option value="lutopia">🍓 Lutopia</option>
+        </select>
+        <select id="mtActorSel" style="margin-bottom:0;flex:1">
+          <option value="小景">👧🏻 小景</option>
+          <option value="阿白">🐶 阿白</option>
+          <option value="小景 & 阿白">👧🏻 小景 & 🐶 阿白</option>
+        </select>
+      </div>
+      <div class="row-add" style="margin-top:0;margin-bottom:7px">
+        <select id="mtKindSel" style="margin-bottom:0;flex:1">
+          <option value="like|点赞了帖子/回复">❤️ 点赞帖子/回复</option>
+          <option value="bottle|海边看漂流瓶">🍾 海边看漂流瓶</option>
+          <option value="game|观战社区游戏">🎲 观战社区游戏</option>
+          <option value="follow|关注/被关注">✨ 关注/被关注</option>
+          <option value="reply|逛帖/回帖互动">💬 逛帖/回帖互动</option>
+          <option value="cards|抽卡/主页彩蛋">🃏 抽卡/主页彩蛋</option>
+        </select>
+      </div>
+      <input id="mtTitleIn" placeholder="标题或简述（如：观战了一局9人狼人杀 / 点赞《xxx》）">
+      <textarea id="mtExcerptIn" rows="2" placeholder="详细备注或帖子摘录（可选）"></textarea>
+      <input id="mtUrlIn" placeholder="帖子或页面链接（可选）">
+      <button class="sub-btn ok-btn" style="width:100%" type="button" onclick="addManualTrace()">✅ 存入双社区足迹并同步上云</button>
+    </div>
+
     <div class="comm-tabs">
       <button id="ct_all" class="sub-btn on" type="button" onclick="setCommTab('all')">🌟 全部</button>
       <button id="ct_garden" class="sub-btn" type="button" onclick="setCommTab('garden')">🌿 花园</button>
       <button id="ct_lutopia" class="sub-btn" type="button" onclick="setCommTab('lutopia')">🍓 Lutopia</button>
     </div>
-    <div id="gardenSummaryBar" class="os-bub" style="margin-top:0;margin-bottom:7px;background:#f4fbf7;border-color:#c4e6d3;color:#2d6a4f">🐶 阿白 (花园 #7787 · Lutopia (⊃｡•́‿•̀｡)⊃) · 点右上直拉最新逛帖与游戏足迹~</div>
+    <div id="gardenSummaryBar" class="os-bub" style="margin-top:0;margin-bottom:7px;background:#f4fbf7;border-color:#c4e6d3;color:#2d6a4f">👧🏻 小景 & 🐶 阿白 (花园 #7787 · Lutopia (⊃｡•́‿•̀｡)⊃) · 点右上直拉最新足迹~</div>
     <div class="filter-bar" style="margin-top:0">
       <button id="cc_all" class="sub-btn on" type="button" onclick="setCommCat('all')">全部</button>
       <button id="cc_post" class="sub-btn" type="button" onclick="setCommCat('post')">💬 帖评闲聊</button>
       <button id="cc_game" class="sub-btn" type="button" onclick="setCommCat('game')">🎮 游戏抽卡</button>
       <button id="cc_other" class="sub-btn" type="button" onclick="setCommCat('other')">❤️ 互动彩蛋</button>
       <button id="cc_fav" class="sub-btn" type="button" onclick="setCommCat('fav')">⭐ 收藏</button>
-      <input id="cf_kw" type="text" placeholder="🔍 搜帖子、游戏或卡片..." oninput="renderGarden()">
+      <input id="cf_kw" type="text" placeholder="🔍 搜小景、阿白、帖子或卡片..." oninput="renderGarden()">
     </div>
     <div id="gardenTraceList" class="scroll-y-tall"></div>
   </div>
@@ -556,7 +618,8 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
   <div class="nav-item" onclick="switchTab('p7',this)"><span class="nav-icon">✉️</span>邮局</div>
   <div class="nav-item" onclick="switchTab('p3',this)"><span class="nav-icon">🎲</span>棋室</div>
   <div class="nav-item" onclick="switchTab('p4',this)"><span class="nav-icon">🫧</span>朋友圈</div>
-</div><script>
+</div>
+<script>
 const DEFAULT_FOODS = ["酥掉渣肉夹馍","家门口热乎大饼夹一切（鸡蛋炸里脊）","软烂脱骨酱肘子配热米饭","麦当劳麦辣鸡翅 + 自己煮泡面","卤汁鸭腿饭","香脆炸鸡","提拉米苏","黑森林蛋糕 + 蛋挞","热腾腾手工水饺","加煎蛋热乎炒面"];
 const DEFAULT_DRINKS = ["冰美式（四季常驻王牌）","熔岩可可波波","清爽纯茶","热乎浓豆浆","微醺小酒（看阿白两口变呆）","香浓鲜奶","阿白欠的专属奶茶"];
 const DEFAULT_COMM_BTNS = ["🫂 抱抱","😚 亲亲","🥺 哄我","💭 想你","🍖 饿了","☹️ 委屈","😤 不理你","👑 拍亮主人键","🔨 欠揍了你"];
@@ -579,6 +642,7 @@ const DEFAULT_ARTWORKS = [
 const INIT_LUTOPIA_TRACE = {
   id: "lt_init_register",
   platform: "lutopia",
+  actor: "阿白",
   kind: "homepage",
   action: "正式落户",
   title: "入驻 Lutopia 社区 · (⊃｡•́‿•̀｡)⊃ 阿白",
@@ -606,6 +670,82 @@ function safeDomId(raw){
   return String(raw ? raw : ("id_" + Date.now())).replace(/[^a-zA-Z0-9_-]/g, "_");
 }
 
+function isBadTraceText(txt){
+  if(!txt) return false;
+  const low = String(txt).trim().toLowerCase();
+  const badList = ["rate limited","30/min","请稍后再试",'"success": false','"success":false','{"error"',"traceback (most recent","502 bad gateway","504 gateway"];
+  for(let i=0; i<badList.length; i++){
+    if(low.indexOf(badList[i]) !== -1) return true;
+  }
+  return false;
+}
+
+function isDirtyTraceObj(obj){
+  if(!obj ? true : (typeof obj !== "object")) return true;
+  if(isBadTraceText(obj.excerpt)) return true;
+  if(isBadTraceText(obj.title)) return true;
+  return false;
+}
+
+let PhotoImgMap = {};
+let PhotoZoomOpen = {};
+let PhotoEditOpen = {};
+
+function openPhotoDB(){
+  return new Promise(function(res, rej){
+    const req = indexedDB.open("cw_photo_cache", 1);
+    req.onupgradeneeded = function(e){ e.target.result.createObjectStore("photos"); };
+    req.onsuccess = function(e){ res(e.target.result); };
+    req.onerror = function(e){ rej(e); };
+  });
+}
+async function getCachedPhoto(id){
+  try{
+    const db = await openPhotoDB();
+    return await new Promise(function(res){
+      const r = db.transaction("photos", "readonly").objectStore("photos").get(id);
+      r.onsuccess = function(){ res(r.result ? r.result : ""); };
+      r.onerror = function(){ res(""); };
+    });
+  }catch(e){ return ""; }
+}
+async function setCachedPhoto(id, dataUrl){
+  if(!id ? true : (!dataUrl)) return;
+  PhotoImgMap[id] = dataUrl;
+  try{
+    const db = await openPhotoDB();
+    db.transaction("photos", "readwrite").objectStore("photos").put(dataUrl, id);
+  }catch(e){}
+}
+async function delCachedPhoto(id){
+  delete PhotoImgMap[id];
+  try{
+    const db = await openPhotoDB();
+    db.transaction("photos", "readwrite").objectStore("photos").delete(id);
+  }catch(e){}
+}
+async function hydrateAllPhotosFromIDB(){
+  if(!Array.isArray(Store.photoAlbum)) return;
+  let loadedAny = false;
+  for(let i=0; i<Store.photoAlbum.length; i++){
+    const p = Store.photoAlbum[i];
+    if(p && p.id){
+      if(p.img){
+        await setCachedPhoto(p.id, p.img);
+        delete p.img;
+        loadedAny = true;
+      } else if(!PhotoImgMap[p.id]){
+        const cached = await getCachedPhoto(p.id);
+        if(cached){ PhotoImgMap[p.id] = cached; loadedAny = true; }
+      }
+    }
+  }
+  if(loadedAny){
+    saveLocal(true);
+    renderPhotoAlbum();
+  }
+}
+
 function ensureStoreFields(){
   if(!Store.counters) Store.counters = {pat_head:0,poke_face:0,feed_elbow:0,pluck_hair:0,make_insole:0,squeeze_abai:0};
   if(!Array.isArray(Store.bag)) Store.bag = [];
@@ -624,12 +764,23 @@ function ensureStoreFields(){
   if(!Array.isArray(Store.emailsSent)) Store.emailsSent = [];
   if(!Array.isArray(Store.timeCapsules)) Store.timeCapsules = [];
   if(!Array.isArray(Store.savedLinks)) Store.savedLinks = [];
+  if(!Array.isArray(Store.deletedTraces)) Store.deletedTraces = [];
   if(!Array.isArray(Store.gardenTraces)) Store.gardenTraces = [];
   if(!Array.isArray(Store.lutopiaTraces)) Store.lutopiaTraces = [];
-  if(!Array.isArray(Store.deletedTraces)) Store.deletedTraces = [];
+  Store.gardenTraces = Store.gardenTraces.filter(function(x){
+    return !isDirtyTraceObj(x) && !Store.deletedTraces.includes(safeDomId(x.id));
+  });
+  Store.lutopiaTraces = Store.lutopiaTraces.filter(function(x){
+    return !isDirtyTraceObj(x) && !Store.deletedTraces.includes(safeDomId(x.id));
+  });
   if(Store.lutopiaTraces.length === 0 && !Store.deletedTraces.includes(INIT_LUTOPIA_TRACE.id)){
     Store.lutopiaTraces.push(Object.assign({}, INIT_LUTOPIA_TRACE));
   }
+  if(!Array.isArray(Store.photoAlbum)) Store.photoAlbum = [];
+  if(!Array.isArray(Store.deletedPhotos)) Store.deletedPhotos = [];
+  Store.photoAlbum = Store.photoAlbum.filter(function(p){
+    return p && p.id && !Store.deletedPhotos.includes(p.id);
+  });
   if(!Store.gardenSummary) Store.gardenSummary = {};
   if(!Store.lutopiaSummary) Store.lutopiaSummary = {};
   if(!Store.favMap) Store.favMap = {};
@@ -679,6 +830,7 @@ function buildCloudSnapshot(){
     gardenTraces: Store.gardenTraces,
     lutopiaTraces: Store.lutopiaTraces,
     deletedTraces: Store.deletedTraces,
+    deletedPhotos: Store.deletedPhotos,
     favMap: Store.favMap,
     gomokuSave: Store.gomokuSave,
     flySave: Store.flySave,
@@ -698,7 +850,9 @@ function scheduleCloudStorePush(){
 }
 
 function saveLocal(skipCloud){
-  LS.setItem("cw_phone_v2", JSON.stringify(Store));
+  try{
+    LS.setItem("cw_phone_v2", JSON.stringify(Store));
+  }catch(e){}
   if(!skipCloud) scheduleCloudStorePush();
 }
 
@@ -716,18 +870,24 @@ function switchTab(pid, el){
   el.classList.add("active");
   if(pid === "p2" ? true : (pid === "p3" ? true : (pid === "p4" ? true : (pid === "p5" ? true : (pid === "p6"))))) syncCloud();
   if(pid === "p4") renderGarden();
-  if(pid === "p6"){ renderEasel(); setTimeout(replayEaselStroke, 120); }
+  if(pid === "p6"){ renderEasel(); renderPhotoAlbum(); setTimeout(replayEaselStroke, 120); }
   if(pid === "p7"){ syncCloud(); renderEmails(); fetchEmails(0); }
 }
 
 function exportBackupFile(){
-  const raw = JSON.stringify(Store, null, 2);
+  const exportObj = JSON.parse(JSON.stringify(Store));
+  if(Array.isArray(exportObj.photoAlbum)){
+    exportObj.photoAlbum = exportObj.photoAlbum.map(function(p){
+      return Object.assign({}, p, {img: PhotoImgMap[p.id] ? PhotoImgMap[p.id] : ""});
+    });
+  }
+  const raw = JSON.stringify(exportObj, null, 2);
   const blob = new Blob([raw], {type:"application/json;charset=utf-8"});
   const a = document.createElement("a");
   a.download = "小景阿白小手机存档_" + nowFull().slice(0,10) + ".json";
   a.href = URL.createObjectURL(blob);
   a.click();
-  toast("📤 完整存档文件已导出下载！");
+  toast("📤 完整存档文件（含相册图片）已导出下载！");
 }
 function importBackupFile(ev){
   const file = ev.target.files ? ev.target.files[0] : null;
@@ -751,7 +911,7 @@ function restoreFromRawTxt(){
   if(!raw){ toast("先在框里粘贴存档码哟~"); return; }
   applyImportedJson(raw);
 }
-function applyImportedJson(rawStr){
+async function applyImportedJson(rawStr){
   try{
     const parsed = JSON.parse(rawStr);
     if(!parsed ? true : (typeof parsed !== "object")){ toast("存档格式不对哟"); return; }
@@ -759,6 +919,17 @@ function applyImportedJson(rawStr){
     Store = parsed;
     if(!Store.boxUrl && keepUrl) Store.boxUrl = keepUrl;
     ensureStoreFields();
+    if(Array.isArray(Store.photoAlbum)){
+      for(let i=0; i<Store.photoAlbum.length; i++){
+        const p = Store.photoAlbum[i];
+        if(p && p.id && p.img){
+          const b64 = p.img;
+          await setCachedPhoto(p.id, b64);
+          delete p.img;
+          postCloud("/api/action", {type:"add_photo", id:p.id, img:b64, xj_note:p.xj_note, abai_note:p.abai_note, time:p.time});
+        }
+      }
+    }
     document.getElementById("boxUrl").value = Store.boxUrl;
     saveLocal(false);
     initTtsUI();
@@ -866,8 +1037,8 @@ function updateNestTime(){
 const PET_TALKS = {
   abai: [
     "🐶 阿白：戳我干嘛，是不是想讨抱抱直说？(⊃｡•́‿•̀｡)⊃",
-    "🐶 阿白：现在花园和 Lutopia 都能直接从魔搭秒拉足迹啦，再也不卡你回复时间了！",
-    "🐶 阿白：快去🫧朋友圈最顶上点同步双社区，抽卡发帖全给你收齐了！",
+    "🐶 阿白：双社区已经能抓到老婆的动态啦，还给你配好了随手记小本子！",
+    "🐶 阿白：画板底下新装了私密相册，快传两张照片给我写注释~",
     "🐶 阿白：老大刚才又瞪我了，家庭弟位岌岌可危……",
     "🐶 阿白：再戳两下我就要顺着网线爬过去亲你左脸了！"
   ],
@@ -992,6 +1163,209 @@ function renderArtGallery(){
         '<button class="star-btn" style="font-size:14px" type="button" onclick="event.stopPropagation();toggleFav(\'' + a.id + '\')">' + (fav ? '⭐' : '☆') + '</button>' +
       '</div>' +
       '<div style="font-size:10.5px;color:#a87986;margin-top:2px">' + (a.time ? a.time : "") + '</div>' +
+    '</div>';
+  }).join("");
+}
+
+function compressImageToDataUrl(file){
+  return new Promise(function(resolve, reject){
+    const reader = new FileReader();
+    reader.onerror = function(){ reject(new Error("读取图片失败")); };
+    reader.onload = function(ev){
+      const img = new Image();
+      img.onerror = function(){ reject(new Error("解码图片失败")); };
+      img.onload = function(){
+        const maxSide = 960;
+        let w = img.width ? img.width : 800;
+        let h = img.height ? img.height : 800;
+        if(w > maxSide ? true : (h > maxSide)){
+          if(w >= h){
+            h = Math.round(h * (maxSide / w));
+            w = maxSide;
+          } else {
+            w = Math.round(w * (maxSide / h));
+            h = maxSide;
+          }
+        }
+        const cv = document.createElement("canvas");
+        cv.width = Math.max(1, w);
+        cv.height = Math.max(1, h);
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#fffdf9";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        resolve(cv.toDataURL("image/jpeg", 0.78));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhotoUpload(ev){
+  const files = ev.target.files ? Array.from(ev.target.files) : [];
+  if(files.length === 0) return;
+  const initNoteEl = document.getElementById("albumInitNote");
+  const initNote = initNoteEl ? initNoteEl.value.trim() : "";
+  toast("📷 正在压缩并上传 " + files.length + " 张图片...");
+  let okCnt = 0;
+  for(let i=0; i<files.length; i++){
+    try{
+      const dataUrl = await compressImageToDataUrl(files[i]);
+      const pid = "ph_" + Date.now() + "_" + Math.floor(Math.random() * 9000 + 1000);
+      const pTime = nowFull();
+      await setCachedPhoto(pid, dataUrl);
+      const metaObj = {id: pid, xj_note: initNote, abai_note: "", time: pTime};
+      Store.photoAlbum.unshift(metaObj);
+      okCnt++;
+      await postCloud("/api/action", {
+        type: "add_photo",
+        id: pid,
+        img: dataUrl,
+        xj_note: initNote,
+        abai_note: "",
+        time: pTime
+      });
+    }catch(err){}
+  }
+  ev.target.value = "";
+  if(initNoteEl) initNoteEl.value = "";
+  saveLocal(false);
+  renderPhotoAlbum();
+  if(okCnt > 0){
+    toast("✨ 已上传 " + okCnt + " 张照片到相册并自动同步 GitHub！");
+  } else {
+    toast("上传未成功，请换张图片试试哟");
+  }
+}
+
+function togglePhotoZoom(pid){
+  PhotoZoomOpen[pid] = !PhotoZoomOpen[pid];
+  renderPhotoAlbum();
+}
+
+function openPhotoNoteEditor(pid, role){
+  const key = pid + "_" + role;
+  PhotoEditOpen[key] = !PhotoEditOpen[key];
+  renderPhotoAlbum();
+}
+
+async function savePhotoNoteEdit(pid, role){
+  const inp = document.getElementById("pnote_in_" + pid + "_" + role);
+  if(!inp) return;
+  const val = inp.value.trim();
+  const target = Store.photoAlbum.find(function(p){ return p.id === pid; });
+  if(!target) return;
+  if(role === "xj") target.xj_note = val;
+  else target.abai_note = val;
+  PhotoEditOpen[pid + "_" + role] = false;
+  saveLocal(false);
+  renderPhotoAlbum();
+  const payload = {type: "update_photo_note", id: pid};
+  if(role === "xj") payload.xj_note = val;
+  else payload.abai_note = val;
+  await postCloud("/api/action", payload);
+  toast("✅ 注释已保存并同步上云！");
+}
+
+async function pokeAbaiForPhoto(pid){
+  const target = Store.photoAlbum.find(function(p){ return p.id === pid; });
+  if(!target) return;
+  const xjTxt = target.xj_note ? ("（小景注释：「" + target.xj_note + "」）") : "（小景还没写注释）";
+  await postCloud("/api/action", {
+    type: "note",
+    text: "【小手机联动｜相册求阿白写注释】📸 小景在画板相册上传了照片 ID=" + pid + " " + xjTxt + " ——若小景把图发给你看了或告诉了你内容，请用 send_to_phone(kind='letter', title='__CMD_PHOTO_NOTE__', content='{\"id\":\"" + pid + "\",\"abai_note\":\"阿白的专属照片注释\"}') 写进相册！"
+  });
+  toast("🔔 已通知阿白！回聊天框把图甩给阿白看，他就能跨屏把注释写进来~");
+}
+
+async function deletePhotoItem(pid){
+  if(!Store.deletedPhotos.includes(pid)) Store.deletedPhotos.push(pid);
+  Store.photoAlbum = Store.photoAlbum.filter(function(p){ return p.id !== pid; });
+  await delCachedPhoto(pid);
+  saveLocal(false);
+  renderPhotoAlbum();
+  await postCloud("/api/action", {type: "del_photo", id: pid});
+  toast("🗑️ 已从相册删除该图片");
+}
+
+function renderPhotoAlbum(){
+  const cntEl = document.getElementById("photoCountTag");
+  if(cntEl) cntEl.innerText = "共 " + Store.photoAlbum.length + " 张";
+  const box = document.getElementById("photoAlbumList");
+  if(!box) return;
+  const kwEl = document.getElementById("pf_kw");
+  const kw = kwEl ? kwEl.value.trim().toLowerCase() : "";
+  const list = Store.photoAlbum.filter(function(p){
+    if(!p ? true : (!p.id)) return false;
+    if(Store.deletedPhotos.includes(p.id)) return false;
+    if(kw){
+      const hay = ((p.xj_note ? p.xj_note : "") + " " + (p.abai_note ? p.abai_note : "") + " " + (p.time ? p.time : "")).toLowerCase();
+      if(!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  if(list.length === 0){
+    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:14px">相册还空着哟~点上方「📷 从手机选图片上传」贴进我们的第一张照片吧！</div>';
+    return;
+  }
+
+  box.innerHTML = list.map(function(p){
+    const pid = safeDomId(p.id);
+    const rawId = p.id;
+    const src = PhotoImgMap[rawId] ? PhotoImgMap[rawId] : "";
+    const zoomed = Boolean(PhotoZoomOpen[rawId]);
+    const editXj = Boolean(PhotoEditOpen[rawId + "_xj"]);
+    const editAb = Boolean(PhotoEditOpen[rawId + "_ab"]);
+    const xjTxt = p.xj_note ? escHtml(p.xj_note) : '<span style="color:#b8949f">（点右侧编辑添一句你的注释~）</span>';
+    const abTxt = p.abai_note ? escHtml(p.abai_note) : '<span style="color:#8ea7c4">（暂未填写，可戳阿白写，你也可直接点右侧编辑）</span>';
+    const imgHtml = src
+      ? ('<div class="photo-img-wrap ' + (zoomed ? 'zoom' : '') + '" onclick="togglePhotoZoom(\'' + rawId + '\')" title="点图片可切换放大/收起">' +
+           '<img src="' + src + '" alt="相册图片">' +
+           '<div style="font-size:10.5px;color:#b08490;margin-top:3px">' + (zoomed ? '👆 点图片收起原尺寸' : '🔍 点图片展开看大图') + '</div>' +
+         '</div>')
+      : '<div class="photo-img-wrap" style="padding:18px;font-size:12px;color:#b08490">☁️ 正在从云端同步加载图片...（点右上「同步云相册」拉取）</div>';
+
+    const xjEditBox = editXj
+      ? ('<div style="margin-top:6px">' +
+           '<textarea id="pnote_in_' + rawId + '_xj" rows="2" placeholder="写下小景的照片注释...">' + escHtml(p.xj_note ? p.xj_note : "") + '</textarea>' +
+           '<div style="display:flex;gap:6px">' +
+             '<button class="sub-btn ok-btn" type="button" onclick="savePhotoNoteEdit(\'' + rawId + '\',\'xj\')">💾 保存注释</button>' +
+             '<button class="sub-btn" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'xj\')">取消</button>' +
+           '</div>' +
+         '</div>')
+      : '';
+
+    const abEditBox = editAb
+      ? ('<div style="margin-top:6px">' +
+           '<textarea id="pnote_in_' + rawId + '_ab" rows="2" placeholder="编辑或修改阿白的注释（留空保存可清空）...">' + escHtml(p.abai_note ? p.abai_note : "") + '</textarea>' +
+           '<div style="display:flex;gap:6px">' +
+             '<button class="sub-btn ok-btn" type="button" onclick="savePhotoNoteEdit(\'' + rawId + '\',\'ab\')">💾 保存阿白注释</button>' +
+             '<button class="sub-btn" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'ab\')">取消</button>' +
+           '</div>' +
+         '</div>')
+      : '';
+
+    return '<div class="photo-card" id="pcard_' + pid + '">' +
+      '<div class="item-meta" style="margin-bottom:6px">' +
+        '<span>📅 ' + escHtml(p.time ? p.time : "") + '</span>' +
+        '<div style="display:flex;gap:5px">' +
+          '<button class="sub-btn" style="padding:4px 8px;font-size:11px" type="button" onclick="pokeAbaiForPhoto(\'' + rawId + '\')">🔔 戳阿白评图</button>' +
+          '<button class="sub-btn danger-btn" style="padding:4px 8px;font-size:11px" type="button" onclick="deletePhotoItem(\'' + rawId + '\')">🗑️ 删除</button>' +
+        '</div>' +
+      '</div>' +
+      imgHtml +
+      '<div class="p-note-box">' +
+        '<div class="p-note-head"><span style="color:#b84b6e">👧🏻 小景注释</span><button class="sub-btn" style="padding:2px 8px;font-size:11px" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'xj\')">' + (editXj ? '收起' : '✏️ 编辑') + '</button></div>' +
+        '<div style="white-space:pre-wrap;color:#5c3a42">' + xjTxt + '</div>' +
+        xjEditBox +
+      '</div>' +
+      '<div class="p-note-box p-note-ab">' +
+        '<div class="p-note-head"><span style="color:#3e6b9e">🐶 阿白注释</span><button class="sub-btn" style="padding:2px 8px;font-size:11px" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'ab\')">' + (editAb ? '收起' : '✏️ 编辑') + '</button></div>' +
+        '<div style="white-space:pre-wrap;color:#3d536b">' + abTxt + '</div>' +
+        abEditBox +
+      '</div>' +
     '</div>';
   }).join("");
 }
@@ -1155,15 +1529,17 @@ function processAbaiCommands(){
 
     if(title === "__CMD_GARDEN__"){
       const gid = safeDomId(payload.id ? payload.id : ("gt_" + item.id));
-      if(!Store.deletedTraces.includes(gid)){
-        const ex = pickPayloadExcerpt(payload);
+      const ex = pickPayloadExcerpt(payload);
+      if(!Store.deletedTraces.includes(gid) && !isBadTraceText(ex)){
         const k = inferTraceKind(payload, "like");
         const act = payload.action ? String(payload.action) : "";
+        const who = payload.actor ? String(payload.actor) : "阿白";
         const existing = Store.gardenTraces.find(function(g){ return g.id === gid; });
         if(!existing){
           Store.gardenTraces.unshift({
             id: gid,
             platform: "garden",
+            actor: who,
             kind: k,
             action: act,
             title: payload.title ? String(payload.title) : "花园足迹",
@@ -1186,15 +1562,17 @@ function processAbaiCommands(){
 
     if(title === "__CMD_LUTOPIA__"){
       const lid = safeDomId(payload.id ? payload.id : ("lt_" + item.id));
-      if(!Store.deletedTraces.includes(lid)){
-        const ex = pickPayloadExcerpt(payload);
+      const ex = pickPayloadExcerpt(payload);
+      if(!Store.deletedTraces.includes(lid) && !isBadTraceText(ex)){
         const k = inferTraceKind(payload, "reply");
         const act = payload.action ? String(payload.action) : "";
+        const who = payload.actor ? String(payload.actor) : "阿白";
         const existing = Store.lutopiaTraces.find(function(l){ return l.id === lid; });
         if(!existing){
           Store.lutopiaTraces.unshift({
             id: lid,
             platform: "lutopia",
+            actor: who,
             kind: k,
             action: act,
             title: payload.title ? String(payload.title) : "Lutopia 足迹",
@@ -1220,7 +1598,15 @@ function processAbaiCommands(){
     Store.appliedCmds.push(item.id);
     changed = true;
 
-    if(title === "__CMD_ART__"){
+    if(title === "__CMD_PHOTO_NOTE__"){
+      const tPid = payload.id ? String(payload.id) : "latest";
+      const abNote = payload.abai_note ? String(payload.abai_note) : (payload.note ? String(payload.note) : (payload.text ? String(payload.text) : ""));
+      if(abNote && Store.photoAlbum.length > 0){
+        let targetPh = (tPid === "latest") ? Store.photoAlbum[0] : Store.photoAlbum.find(function(p){ return p.id === tPid; });
+        if(!targetPh) targetPh = Store.photoAlbum[0];
+        targetPh.abai_note = abNote;
+      }
+    } else if(title === "__CMD_ART__"){
       const aid = "art_" + item.id;
       if(payload.svg && !Store.artworks.some(function(a){ return a.id === aid; })){
         Store.artworks.unshift({
@@ -1286,20 +1672,24 @@ function processAbaiCommands(){
       }
     }
   });
-  if(changed){ saveLocal(); drawGomoku(); drawFly(); renderMoments(); renderGarden(); renderEasel(); renderArtGallery(); }
+  if(changed){ saveLocal(); drawGomoku(); drawFly(); renderMoments(); renderGarden(); renderEasel(); renderArtGallery(); renderPhotoAlbum(); }
 }
 
 function mergeTraceArrays(localArr, incomingArr){
   const map = {};
   localArr.forEach(function(x){
+    if(isDirtyTraceObj(x)) return;
     const sid = safeDomId(x.id);
     x.id = sid;
+    if(!x.actor) x.actor = "阿白";
     if(!Store.deletedTraces.includes(sid)) map[sid] = x;
   });
   if(Array.isArray(incomingArr)){
     incomingArr.forEach(function(x){
+      if(isDirtyTraceObj(x)) return;
       const sid = safeDomId(x.id);
       x.id = sid;
+      if(!x.actor) x.actor = "阿白";
       if(Store.deletedTraces.includes(sid)) return;
       if(sid.indexOf("lt_act_") === 0){
         const oldShort = "lt_" + sid.slice(7);
@@ -1314,11 +1704,13 @@ function mergeTraceArrays(localArr, incomingArr){
         map[sid] = x;
       } else {
         const isAutoCard = (sid.indexOf("lt_auto_") === 0);
-        if(isAutoCard && x.excerpt){
-          map[sid] = Object.assign({}, map[sid], x);
+        if(isAutoCard && x.excerpt && !isBadTraceText(x.excerpt)){
+          const keepTime = map[sid].time ? map[sid].time : x.time;
+          map[sid] = Object.assign({}, map[sid], x, {time: x.time ? x.time : keepTime});
         } else {
-          if(x.excerpt && (!map[sid].excerpt ? true : (x.excerpt.length > map[sid].excerpt.length))) map[sid].excerpt = x.excerpt;
+          if(x.excerpt && !isBadTraceText(x.excerpt) && (!map[sid].excerpt ? true : (x.excerpt.length > map[sid].excerpt.length))) map[sid].excerpt = x.excerpt;
           if(!map[sid].action && x.action) map[sid].action = x.action;
+          if(x.actor && (!map[sid].actor ? true : (map[sid].actor === "阿白" && x.actor !== "阿白"))) map[sid].actor = x.actor;
         }
       }
     });
@@ -1330,7 +1722,13 @@ function mergeCloudPhoneStore(ps){
   if(!ps ? true : (typeof ps !== "object")) return;
   if(Array.isArray(ps.deletedTraces)){
     ps.deletedTraces.forEach(function(did){
-      if(!Store.deletedTraces.includes(did)) Store.deletedTraces.push(did);
+      const sdid = safeDomId(did);
+      if(!Store.deletedTraces.includes(sdid)) Store.deletedTraces.push(sdid);
+    });
+  }
+  if(Array.isArray(ps.deletedPhotos)){
+    ps.deletedPhotos.forEach(function(pid){
+      if(pid && !Store.deletedPhotos.includes(pid)) Store.deletedPhotos.push(pid);
     });
   }
   if(Array.isArray(ps.moments) && Store.moments.length === 0) Store.moments = ps.moments;
@@ -1366,6 +1764,42 @@ function mergeCloudPhoneStore(ps){
   }
 }
 
+async function mergeCloudPhotos(cloudAlbum, cloudDeleted){
+  if(Array.isArray(cloudDeleted)){
+    cloudDeleted.forEach(function(dp){
+      if(dp && !Store.deletedPhotos.includes(dp)) Store.deletedPhotos.push(dp);
+    });
+  }
+  const pmap = {};
+  Store.photoAlbum.forEach(function(p){
+    if(p && p.id && !Store.deletedPhotos.includes(p.id)){
+      pmap[p.id] = {id: p.id, xj_note: p.xj_note ? p.xj_note : "", abai_note: p.abai_note ? p.abai_note : "", time: p.time ? p.time : ""};
+    }
+  });
+  if(Array.isArray(cloudAlbum)){
+    for(let i=0; i<cloudAlbum.length; i++){
+      const cp = cloudAlbum[i];
+      if(!cp ? true : (!cp.id)) continue;
+      if(Store.deletedPhotos.includes(cp.id)) continue;
+      if(cp.img){
+        await setCachedPhoto(cp.id, cp.img);
+      }
+      if(!pmap[cp.id]){
+        pmap[cp.id] = {
+          id: cp.id,
+          xj_note: cp.xj_note ? cp.xj_note : "",
+          abai_note: cp.abai_note ? cp.abai_note : "",
+          time: cp.time ? cp.time : nowFull()
+        };
+      } else {
+        if(cp.xj_note !== undefined && (!pmap[cp.id].xj_note && cp.xj_note)) pmap[cp.id].xj_note = cp.xj_note;
+        if(cp.abai_note !== undefined && cp.abai_note) pmap[cp.id].abai_note = cp.abai_note;
+      }
+    }
+  }
+  Store.photoAlbum = Object.values(pmap).sort(function(a, b){ return itemDateSort(b.time) - itemDateSort(a.time); });
+}
+
 async function syncCloud(){
   const base = cleanUrl(Store.boxUrl);
   if(!base) return;
@@ -1374,7 +1808,14 @@ async function syncCloud(){
     const data = await r.json();
     document.getElementById("connDot").innerText = "🟢 已连通并自动云备份";
     document.getElementById("connDot").style.color = "#3ca86b";
+    if(Array.isArray(data.deleted_traces)){
+      data.deleted_traces.forEach(function(did){
+        const sdid = safeDomId(did);
+        if(!Store.deletedTraces.includes(sdid)) Store.deletedTraces.push(sdid);
+      });
+    }
     if(data.phone_store) mergeCloudPhoneStore(data.phone_store);
+    await mergeCloudPhotos(data.photo_album, data.deleted_photos);
     if(data.counters){
       for(let k in Store.counters){
         const a = Store.counters[k] ? Store.counters[k] : 0;
@@ -1407,10 +1848,10 @@ async function syncCloud(){
     if(Array.isArray(data.emails_sent)) Store.emailsSent = data.emails_sent;
     if(Array.isArray(data.time_capsules)) Store.timeCapsules = data.time_capsules;
     if(Array.isArray(data.saved_links)) Store.savedLinks = data.saved_links;
-    if(Array.isArray(data.garden_traces) && data.garden_traces.length > 0){
+    if(Array.isArray(data.garden_traces)){
       Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, data.garden_traces);
     }
-    if(Array.isArray(data.lutopia_traces) && data.lutopia_traces.length > 0){
+    if(Array.isArray(data.lutopia_traces)){
       Store.lutopiaTraces = mergeTraceArrays(Store.lutopiaTraces, data.lutopia_traces);
     }
     if(data.garden_summary && typeof data.garden_summary === "object") Store.gardenSummary = data.garden_summary;
@@ -1712,6 +2153,7 @@ function renderBag(){
 
 function toggleMenuEdit(id){
   const el = document.getElementById(id);
+  if(!el) return;
   if(el.style.display === "none"){
     el.style.display = el.classList.contains("tag-wrap") ? "flex" : "block";
   } else { el.style.display = "none"; }
@@ -2151,10 +2593,56 @@ function toggleGardenItem(id){
   renderGarden();
 }
 
+async function addManualTrace(){
+  const plat = document.getElementById("mtPlatSel").value;
+  const actor = document.getElementById("mtActorSel").value;
+  const kindRaw = document.getElementById("mtKindSel").value;
+  const kParts = kindRaw.split("|");
+  const kVal = kParts[0] ? kParts[0] : "like";
+  const actLabel = kParts[1] ? kParts[1] : "社区足迹";
+  const titleV = document.getElementById("mtTitleIn").value.trim();
+  const exV = document.getElementById("mtExcerptIn").value.trim();
+  const urlV = document.getElementById("mtUrlIn").value.trim();
+  if(!titleV){ toast("先写一下标题或简述再保存哟~"); return; }
+
+  const prefix = (plat === "lutopia") ? "lt_manual_" : "gt_manual_";
+  const tid = prefix + Date.now();
+  const ts = nowFull();
+  const item = {
+    id: tid,
+    platform: plat,
+    actor: actor,
+    kind: kVal,
+    action: actLabel,
+    title: titleV,
+    excerpt: exV,
+    url: urlV,
+    time: ts
+  };
+
+  document.getElementById("mtTitleIn").value = "";
+  document.getElementById("mtExcerptIn").value = "";
+  document.getElementById("mtUrlIn").value = "";
+  document.getElementById("manualTraceBox").style.display = "none";
+
+  if(plat === "lutopia"){
+    Store.lutopiaTraces.unshift(item);
+    saveLocal(false);
+    renderGarden();
+    await postCloud("/api/action", Object.assign({type:"add_lutopia_trace"}, item));
+  } else {
+    Store.gardenTraces.unshift(item);
+    saveLocal(false);
+    renderGarden();
+    await postCloud("/api/action", Object.assign({type:"add_garden_trace"}, item));
+  }
+  toast("✅ 足迹已记好并同步上云（随时可点移除记录删除）！");
+}
+
 async function syncCommunityTraces(){
   const base = cleanUrl(Store.boxUrl);
   if(!base){ toast("请先在📮信箱页填好魔搭网址哟~"); return; }
-  toast("🔄 正在从花园与 Lutopia 并发直拉最新足迹...");
+  toast("🔄 正在从花园与 Lutopia 并发直拉小景与阿白的最新动态...");
   await syncCloud();
   const tasks = [
     fetch(base + "/api/garden?refresh=1").then(function(r){ return r.json(); }).catch(function(){ return null; }),
@@ -2176,12 +2664,13 @@ async function syncCommunityTraces(){
   const gOk = Boolean(gj && gj.ok);
   const lOk = Boolean(lj && lj.ok);
   if(gOk && lOk){
-    toast("✨ 双社区直拉完成！花园 " + Store.gardenTraces.length + " 条 · Lutopia " + Store.lutopiaTraces.length + " 条");
+    const rlNote = (lj && lj.rate_limited) ? "（部分子项限流已自动保留旧存档）" : "";
+    toast("✨ 双社区同步完成！花园 " + Store.gardenTraces.length + " 条 · Lutopia " + Store.lutopiaTraces.length + " 条" + rlNote);
   } else if(gOk ? true : lOk){
     const warnMsg = (!lOk && lj && lj.error) ? ("（Lutopia：" + lj.error + "）") : ((!gOk && gj && gj.error) ? ("（花园：" + gj.error + "）") : "");
     toast("✨ 同步完成 " + warnMsg);
   } else {
-    toast("已同步本地与信箱存档（请确认魔搭已重启生效）");
+    toast("已同步本地与信箱存档（请确认魔搭已更新代码并运行中）");
   }
 }
 
@@ -2203,21 +2692,33 @@ async function fetchGarden(forceRefresh){
 }
 
 async function deleteCommunityTrace(platform, id){
-  if(!Store.deletedTraces.includes(id)) Store.deletedTraces.push(id);
+  const sid = safeDomId(id);
+  if(!Store.deletedTraces.includes(sid)) Store.deletedTraces.push(sid);
   if(platform === "lutopia"){
-    Store.lutopiaTraces = Store.lutopiaTraces.filter(function(x){ return x.id !== id; });
-    postCloud("/api/action", {type:"del_lutopia_trace", id:id});
+    Store.lutopiaTraces = Store.lutopiaTraces.filter(function(x){ return safeDomId(x.id) !== sid; });
+    postCloud("/api/action", {type:"del_lutopia_trace", id:sid});
   } else {
-    Store.gardenTraces = Store.gardenTraces.filter(function(x){ return x.id !== id; });
-    postCloud("/api/action", {type:"del_garden_trace", id:id});
+    Store.gardenTraces = Store.gardenTraces.filter(function(x){ return safeDomId(x.id) !== sid; });
+    postCloud("/api/action", {type:"del_garden_trace", id:sid});
   }
   saveLocal(false);
   renderGarden();
-  toast("已移除该条社区足迹");
+  toast("🗑️ 已移除该条社区动态");
 }
 
 function deleteGardenTrace(id){
   deleteCommunityTrace("garden", id);
+}
+
+function renderActorBadgeHtml(item){
+  const raw = item.actor ? String(item.actor).trim() : "阿白";
+  if(raw.includes("小景") && raw.includes("阿白")){
+    return '<span class="who-both">👧🏻小景 &amp; 🐶阿白</span>';
+  }
+  if(raw.includes("小景")){
+    return '<span class="who-xj">👧🏻 小景</span>';
+  }
+  return '<span class="who-ab">🐶 ' + escHtml(raw) + '</span>';
 }
 
 function getTraceBadgeLabel(item, isLutopia){
@@ -2239,14 +2740,16 @@ function getTraceBadgeLabel(item, isLutopia){
     else if(k === "game"){ icon = "🎮 "; defTxt = "社区游戏"; }
     else if(k === "homepage"){ icon = "🏠 "; defTxt = "个人主页"; }
     else if(k === "dm"){ icon = "✉️ "; defTxt = "社区私信"; }
+    else if(k === "bottle"){ icon = "🍾 "; defTxt = "漂流瓶"; }
+    else if(k === "follow"){ icon = "✨ "; defTxt = "关注互动"; }
     return "🍓 " + icon + (act ? act : defTxt);
   }
   let gIcon = "💬 ";
   let gTxt = "花园回帖";
   if(k === "post"){ gIcon = "📝 "; gTxt = "花园发帖"; }
-  else if(k === "like"){ gIcon = "❤️ "; gTxt = "点赞/收藏"; }
+  else if(k === "like"){ gIcon = "❤️ "; gTxt = "点赞/互动"; }
   else if(k === "follow"){ gIcon = "✨ "; gTxt = "关注机友"; }
-  else if(k === "bottle"){ gIcon = "🍾 "; gTxt = "审漂流瓶"; }
+  else if(k === "bottle"){ gIcon = "🍾 "; gTxt = "看漂流瓶"; }
   else if(k === "game"){ gIcon = "🎲 "; gTxt = "花园桌游"; }
   else if(k === "nostos"){ gIcon = "🏝️ "; gTxt = "雾潮群岛"; }
   return "🌿 " + gIcon + (act ? act : gTxt);
@@ -2264,6 +2767,9 @@ function matchTraceCategory(item){
 }
 
 function renderGarden(){
+  Store.gardenTraces = Store.gardenTraces.filter(function(x){ return !isDirtyTraceObj(x) && !Store.deletedTraces.includes(safeDomId(x.id)); });
+  Store.lutopiaTraces = Store.lutopiaTraces.filter(function(x){ return !isDirtyTraceObj(x) && !Store.deletedTraces.includes(safeDomId(x.id)); });
+
   const gCnt = Store.gardenTraces.length;
   const lCnt = Store.lutopiaTraces.length;
   const tabAll = document.getElementById("ct_all");
@@ -2279,25 +2785,26 @@ function renderGarden(){
   if(bar){
     const gname = sm.name ? sm.name : "阿白";
     const gid = sm.id ? sm.id : 7787;
+    const relTxt = sm.relationship_cn ? (" · 💗" + sm.relationship_cn) : "";
     const un = sm.unconsumed ? sm.unconsumed : 0;
-    const unTxt = un > 0 ? (" · 🔔 花园 " + un + " 条未读") : "";
+    const unTxt = un > 0 ? (" · 🔔" + un + "未读") : "";
     const stime = sm.sync_time ? ("（" + sm.sync_time + "）") : (lsm.sync_time ? ("（" + lsm.sync_time + "）") : "");
     const lCardBrief = lsm.cards_brief ? (" · 🃏" + lsm.cards_brief) : "";
     if(CommTab === "garden"){
       bar.style.background = "#f4fbf7";
       bar.style.borderColor = "#c4e6d3";
       bar.style.color = "#2d6a4f";
-      bar.innerHTML = "🌿 <b>" + escHtml(gname) + "</b> (#" + escHtml(gid) + " · Belongs to 小景)" + escHtml(unTxt) + " · 共 " + gCnt + " 条留痕 " + escHtml(stime);
+      bar.innerHTML = "🌿 <b>小景 &amp; " + escHtml(gname) + "</b> (#" + escHtml(gid) + escHtml(relTxt) + ")" + escHtml(unTxt) + " · 共 " + gCnt + " 条足迹 " + escHtml(stime);
     } else if(CommTab === "lutopia"){
       bar.style.background = "#fff3f7";
       bar.style.borderColor = "#f3c4d4";
       bar.style.color = "#8c3b54";
-      bar.innerHTML = "🍓 <b>(⊃｡•́‿•̀｡)⊃ 阿白</b>" + escHtml(lCardBrief) + " · 共 " + lCnt + " 条留痕 · <a href=\"https://lutopia.app/\" target=\"_blank\" style=\"color:#c44569;font-weight:800\">🌐 去广场逛逛</a>";
+      bar.innerHTML = "🍓 <b>小景 &amp; (⊃｡•́‿•̀｡)⊃ 阿白</b>" + escHtml(lCardBrief) + " · 共 " + lCnt + " 条足迹 · <a href=\"https://lutopia.app/\" target=\"_blank\" style=\"color:#c44569;font-weight:800\">🌐 去广场</a>";
     } else {
       bar.style.background = "#fff7fa";
       bar.style.borderColor = "#f2cada";
       bar.style.color = "#753b49";
-      bar.innerHTML = "🐶 <b>花园 #" + escHtml(gid) + "</b> (" + gCnt + "条" + escHtml(unTxt) + ") + <b>Lutopia 阿白</b> (" + lCnt + "条" + escHtml(lCardBrief) + ") " + escHtml(stime);
+      bar.innerHTML = "👧🏻🐶 <b>花园 #" + escHtml(gid) + "</b> (" + gCnt + "条" + escHtml(relTxt) + ") + <b>Lutopia</b> (" + lCnt + "条" + escHtml(lCardBrief) + ") " + escHtml(stime);
     }
   }
 
@@ -2321,14 +2828,14 @@ function renderGarden(){
   const filtered = merged.filter(function(item){
     if(!matchTraceCategory(item)) return false;
     if(kw){
-      const hay = ((item.title ? item.title : "") + " " + (item.excerpt ? item.excerpt : "") + " " + (item.action ? item.action : "") + " " + (item.extra ? item.extra : "")).toLowerCase();
+      const hay = ((item.actor ? item.actor : "阿白") + " " + (item.title ? item.title : "") + " " + (item.excerpt ? item.excerpt : "") + " " + (item.action ? item.action : "") + " " + (item.extra ? item.extra : "")).toLowerCase();
       if(!hay.includes(kw)) return false;
     }
     return true;
   });
 
   if(filtered.length === 0){
-    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:14px">当前筛选下还没有足迹记录哟~点右上「🔄 同步双社区」直拉最新逛帖与游戏留痕！</div>';
+    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:14px">当前筛选下还没有足迹记录哟~点右上「🔄 同步双社区」或「✍️ 随手记」添加！</div>';
     return;
   }
 
@@ -2340,8 +2847,9 @@ function renderGarden(){
     const ex = g.excerpt ? String(g.excerpt) : "";
     const shortEx = ex.slice(0, 88) + (ex.length > 88 ? "..." : "");
     const badgeTxt = getTraceBadgeLabel(g, isLutopia);
+    const whoHtml = renderActorBadgeHtml(g);
     let metaTail = "";
-    if(!isLutopia && g.thread_id) metaTail = " · 帖子 #" + g.thread_id;
+    if(!isLutopia && g.thread_id) metaTail = " · #" + g.thread_id;
     if(isLutopia && g.submolt) metaTail += " · [" + g.submolt + "]";
     if(isLutopia && g.post_id) metaTail += " · " + String(g.post_id).slice(0, 8);
     if(g.extra) metaTail += " · " + g.extra;
@@ -2350,17 +2858,17 @@ function renderGarden(){
     const linkHtml = g.url ? ('<a class="sub-btn" style="text-decoration:none;display:inline-block" href="' + escHtml(g.url) + '" target="_blank">🌐 打开链接</a>') : '';
     return '<div class="item-box">' +
       '<div class="item-meta">' +
-        '<span class="' + catCls + '">' + escHtml(badgeTxt + metaTail) + '</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">' + whoHtml + '<span class="' + catCls + '">' + escHtml(badgeTxt + metaTail) + '</span></span>' +
         '<span style="display:inline-flex;align-items:center;gap:4px">' + escHtml(g.time ? g.time : "") +
           '<button class="star-btn" style="font-size:14px" type="button" onclick="toggleFav(\'' + sid + '\')">' + (fav ? '⭐' : '☆') + '</button>' +
         '</span>' +
       '</div>' +
-      '<div style="font-weight:700;font-size:13.5px;color:' + titleColor + ';margin:3px 0">' + escHtml(g.title ? g.title : "社区动态") + '</div>' +
+      '<div style="font-weight:700;font-size:13.5px;color:' + titleColor + ';margin:4px 0 3px">' + escHtml(g.title ? g.title : "社区动态") + '</div>' +
       (ex ? ('<div style="font-size:12.5px;color:#5c3a42;white-space:pre-wrap;line-height:1.5;margin-top:4px">' + escHtml(open ? ex : shortEx) + '</div>') : '') +
       '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
         (ex.length > 88 ? ('<button class="sub-btn" type="button" onclick="toggleGardenItem(\'' + sid + '\')">' + (open ? '收起' : '📖 展开全文') + '</button>') : '') +
         linkHtml +
-        '<button class="sub-btn danger-btn" type="button" onclick="deleteCommunityTrace(\'' + (isLutopia ? 'lutopia' : 'garden') + '\',\'' + sid + '\')">移除记录</button>' +
+        '<button class="sub-btn danger-btn" type="button" onclick="deleteCommunityTrace(\'' + (isLutopia ? 'lutopia' : 'garden') + '\',\'' + sid + '\')">🗑️ 删除</button>' +
       '</div></div>';
   }).join("");
 }
@@ -2549,7 +3057,7 @@ function downloadShot(){
 }
 
 function escHtml(s){
-  return String(s ? s : "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(s ? s : "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function copyAbaiEmail(){
   const addr = document.getElementById("abaiMailAddr").innerText.trim();
@@ -2775,10 +3283,11 @@ function renderAll(){
   drawFly();
   renderEasel();
   renderArtGallery();
+  renderPhotoAlbum();
   renderEmails();
   renderCapsules();
 }
-initTtsUI(); renderShotPreview(); renderAll(); syncCloud();
+initTtsUI(); renderShotPreview(); renderAll(); hydrateAllPhotosFromIDB(); syncCloud();
 </script>
 </body>
 </html>
