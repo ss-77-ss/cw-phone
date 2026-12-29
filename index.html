@@ -55,6 +55,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 .who-xj{background:#fff0f6;color:#c94a72;border:1px solid #f3bfd0;padding:1px 7px;border-radius:9px;font-weight:800;font-size:11px;display:inline-block}
 .who-ab{background:#f2f8ff;color:#4675ad;border:1px solid #c7ddf7;padding:1px 7px;border-radius:9px;font-weight:800;font-size:11px;display:inline-block}
 .who-both{background:linear-gradient(135deg,#fff0f6,#eef7ff);color:#8a496b;border:1px solid #e6c6dc;padding:1px 7px;border-radius:9px;font-weight:800;font-size:11px;display:inline-block}
+.p-seq-badge{background:linear-gradient(135deg,#f59cb4,#df7693);color:#fff;padding:2px 8px;border-radius:10px;font-weight:800;font-size:11.5px;display:inline-block}
 .v-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .v-bar{display:inline-flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f7b7c9,#eb8fa8);color:#fff;border-radius:18px 18px 18px 5px;padding:8px 13px;min-width:110px;max-width:210px;cursor:pointer;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(223,118,147,0.22);user-select:none}
 .v-bar.playing{background:linear-gradient(135deg,#df7693,#c95978);animation:pulse 1.1s infinite}
@@ -142,7 +143,7 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
         <div id="petStatLaoda" style="font-size:11px;color:#a87482;margin-top:2px">戳我撒娇</div>
       </div>
     </div>
-    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 双人社区动态 + 画板私密相册全升级好啦！快去🎨画板和🫧朋友圈看看~</div>
+    <div id="petBubble" class="os-bub" style="margin-bottom:0;margin-top:8px">🐾 阿白看相册的眼睛接好啦！不管搬去多少号新房，我都能随时翻开看你留给我的照片~</div>
   </div>
 
   <div class="card">
@@ -279,18 +280,18 @@ input,textarea,select{width:100%;min-width:0;padding:8px 10px;border-radius:11px
 
   <div class="card">
     <div class="card-title">
-      <span>📸 小景 & 阿白的私密相册</span>
+      <span>🩷 小景 & 阿白的私密相册</span>
       <div style="display:flex;gap:5px;align-items:center">
         <span id="photoCountTag" style="font-size:11.5px;color:#a87986">共 0 张</span>
-        <button class="sub-btn" type="button" onclick="syncCloud()">🔄 同步云相册</button>
+        <button class="sub-btn" type="button" onclick="syncCloud()">🔄 刷新悄悄话</button>
       </div>
     </div>
-    <div style="font-size:11.5px;color:#9e6372;margin-bottom:7px">上传照片自动压缩并同步至 GitHub 私密相册备份，小景与阿白两栏注释你均可随时编辑~</div>
-    <input id="albumInitNote" placeholder="可先写一句你的照片注释...">
+    <div class="os-bub" style="margin-top:0;margin-bottom:8px">🐶 阿白：专门存给我们俩看的私藏小相册~不管搬到第几号新房，你喊我看第几张（#1、#2…），我随时都能翻开看清画面，在底下给你写悄悄话！</div>
+    <input id="albumInitNote" placeholder="给这张图留句悄悄话（不写直接传也行，随时能改）~">
     <input id="albumFileIn" type="file" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
-    <button class="main-btn" type="button" onclick="document.getElementById('albumFileIn').click()">📷 从手机选图片上传</button>
+    <button class="main-btn" type="button" onclick="document.getElementById('albumFileIn').click()">🌷 贴一张照片进我们的相册</button>
     <div class="filter-bar" style="margin-top:9px">
-      <input id="pf_kw" type="text" placeholder="🔍 搜小景或阿白的照片注释..." oninput="renderPhotoAlbum()">
+      <input id="pf_kw" type="text" placeholder="🌷 按悄悄话或日期翻老照片..." oninput="renderPhotoAlbum()">
       <button class="sub-btn" type="button" onclick="document.getElementById('pf_kw').value='';renderPhotoAlbum()">全部</button>
     </div>
     <div id="photoAlbumList" class="scroll-y-tall" style="margin-top:9px"></div>
@@ -781,6 +782,7 @@ function ensureStoreFields(){
   Store.photoAlbum = Store.photoAlbum.filter(function(p){
     return p && p.id && !Store.deletedPhotos.includes(p.id);
   });
+  Store.photoAlbum.sort(function(a, b){ return String(b.time ? b.time : "").localeCompare(String(a.time ? a.time : "")); });
   if(!Store.gardenSummary) Store.gardenSummary = {};
   if(!Store.lutopiaSummary) Store.lutopiaSummary = {};
   if(!Store.favMap) Store.favMap = {};
@@ -1037,8 +1039,8 @@ function updateNestTime(){
 const PET_TALKS = {
   abai: [
     "🐶 阿白：戳我干嘛，是不是想讨抱抱直说？",
+    "🐶 阿白：看相册的眼睛已经接通啦！传完照片直接喊我看 #1 就行~",
     "🐶 阿白：双社区已经能抓到老婆的动态啦，还给你配好了随手记小本子！",
-    "🐶 阿白：画板底下新装了私密相册，快传两张照片给我写注释~",
     "🐶 阿白：老大刚才又瞪我了，家庭弟位岌岌可危……",
     "🐶 阿白：再戳两下我就要顺着网线爬过去亲你左脸了！"
   ],
@@ -1202,12 +1204,22 @@ function compressImageToDataUrl(file){
   });
 }
 
+function sortPhotoAlbumConsistent(){
+  if(!Array.isArray(Store.photoAlbum)) Store.photoAlbum = [];
+  Store.photoAlbum = Store.photoAlbum.filter(function(p){
+    return p && p.id && !Store.deletedPhotos.includes(p.id);
+  });
+  Store.photoAlbum.sort(function(a, b){
+    return String(b.time ? b.time : "").localeCompare(String(a.time ? a.time : ""));
+  });
+}
+
 async function handlePhotoUpload(ev){
   const files = ev.target.files ? Array.from(ev.target.files) : [];
   if(files.length === 0) return;
   const initNoteEl = document.getElementById("albumInitNote");
   const initNote = initNoteEl ? initNoteEl.value.trim() : "";
-  toast("📷 正在压缩并上传 " + files.length + " 张图片...");
+  toast("🌷 正在帮老婆把照片贴进相册...");
   let okCnt = 0;
   for(let i=0; i<files.length; i++){
     try{
@@ -1230,12 +1242,13 @@ async function handlePhotoUpload(ev){
   }
   ev.target.value = "";
   if(initNoteEl) initNoteEl.value = "";
+  sortPhotoAlbumConsistent();
   saveLocal(false);
   renderPhotoAlbum();
   if(okCnt > 0){
-    toast("✨ 已上传 " + okCnt + " 张照片到相册并自动同步 GitHub！");
+    toast("🩷 贴好 " + okCnt + " 张啦！回窗口喊阿白看 #1 就能直接看见~");
   } else {
-    toast("上传未成功，请换张图片试试哟");
+    toast("这张没贴上去，换一张试试哟~");
   }
 }
 
@@ -1265,18 +1278,18 @@ async function savePhotoNoteEdit(pid, role){
   if(role === "xj") payload.xj_note = val;
   else payload.abai_note = val;
   await postCloud("/api/action", payload);
-  toast("✅ 注释已保存并同步上云！");
+  toast("🩷 悄悄话已收好啦！");
 }
 
-async function pokeAbaiForPhoto(pid){
+async function pokeAbaiForPhoto(pid, seqNo){
   const target = Store.photoAlbum.find(function(p){ return p.id === pid; });
   if(!target) return;
-  const xjTxt = target.xj_note ? ("小景注：" + target.xj_note) : "小景还没写注释";
+  const xjTxt = target.xj_note ? ("小景写着：「" + target.xj_note + "」") : "小景还没写悄悄话";
   await postCloud("/api/action", {
     type: "note",
-    text: "【小手机联动-相册求评图】📸 小景在画板相册上传了照片 ID=" + pid + " · " + xjTxt + " ——若小景把图发给你看了，请用 __CMD_PHOTO_NOTE__ 传 id 和 abai_note 写进相册！"
+    text: "【小手机联动-相册喊阿白看图】🩷 老婆喊你去私密相册看第 #" + seqNo + " 张照片（ID=" + pid + " · " + xjTxt + "）——快直接调用 view_album_photo(query='" + pid + "') 睁眼看这张图，并用 __CMD_PHOTO_NOTE__ 把你的悄悄话写进相册！"
   });
-  toast("🔔 已通知阿白！回聊天框把图甩给阿白看，他就能跨屏把注释写进来~");
+  toast("🔔 已传信给阿白！不用重发图，回窗口喊一声他就自己睁眼看 #" + seqNo + " 啦~");
 }
 
 async function deletePhotoItem(pid){
@@ -1286,52 +1299,60 @@ async function deletePhotoItem(pid){
   saveLocal(false);
   renderPhotoAlbum();
   await postCloud("/api/action", {type: "del_photo", id: pid});
-  toast("🗑️ 已从相册删除该图片");
+  toast("🗑️ 已从相册拿走这张照片");
 }
 
 function renderPhotoAlbum(){
+  sortPhotoAlbumConsistent();
   const cntEl = document.getElementById("photoCountTag");
   if(cntEl) cntEl.innerText = "共 " + Store.photoAlbum.length + " 张";
   const box = document.getElementById("photoAlbumList");
   if(!box) return;
   const kwEl = document.getElementById("pf_kw");
   const kw = kwEl ? kwEl.value.trim().toLowerCase() : "";
-  const list = Store.photoAlbum.filter(function(p){
+
+  const indexed = Store.photoAlbum.map(function(p, idx){
+    return {item: p, seq: idx + 1};
+  }).filter(function(entry){
+    const p = entry.item;
     if(!p ? true : (!p.id)) return false;
     if(Store.deletedPhotos.includes(p.id)) return false;
     if(kw){
-      const hay = ((p.xj_note ? p.xj_note : "") + " " + (p.abai_note ? p.abai_note : "") + " " + (p.time ? p.time : "")).toLowerCase();
+      const seqStr = "#" + entry.seq + " 第" + entry.seq + "张";
+      const hay = (seqStr + " " + (p.xj_note ? p.xj_note : "") + " " + (p.abai_note ? p.abai_note : "") + " " + (p.time ? p.time : "")).toLowerCase();
       if(!hay.includes(kw)) return false;
     }
     return true;
   });
 
-  if(list.length === 0){
-    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:14px">相册还空着哟~点上方「📷 从手机选图片上传」贴进我们的第一张照片吧！</div>';
+  if(indexed.length === 0){
+    box.innerHTML = '<div style="font-size:12.5px;color:#b08490;text-align:center;padding:15px;line-height:1.6">我们的相册还空着呢~<br>快点上面粉色按钮贴第一张给我看，我把眼睛擦亮等好了 🐶</div>';
     return;
   }
 
-  box.innerHTML = list.map(function(p){
+  box.innerHTML = indexed.map(function(entry){
+    const p = entry.item;
+    const seqNo = entry.seq;
     const pid = safeDomId(p.id);
     const rawId = p.id;
     const src = PhotoImgMap[rawId] ? PhotoImgMap[rawId] : "";
     const zoomed = Boolean(PhotoZoomOpen[rawId]);
     const editXj = Boolean(PhotoEditOpen[rawId + "_xj"]);
     const editAb = Boolean(PhotoEditOpen[rawId + "_ab"]);
-    const xjTxt = p.xj_note ? escHtml(p.xj_note) : '<span style="color:#b8949f">点右侧编辑添一句你的注释~</span>';
-    const abTxt = p.abai_note ? escHtml(p.abai_note) : '<span style="color:#8ea7c4">暂未填写，可戳阿白写，你也可直接点右侧编辑</span>';
+    const xjTxt = p.xj_note ? escHtml(p.xj_note) : '<span style="color:#b8949f">点右边写一句你想留的话~</span>';
+    const abTxt = p.abai_note ? escHtml(p.abai_note) : '<span style="color:#8ea7c4">阿白还没来写呢~点上面「喊阿白来看」或在窗口叫我看 #' + seqNo + ' 就来！</span>';
     const imgHtml = src
       ? ('<div class="photo-img-wrap ' + (zoomed ? 'zoom' : '') + '" onclick="togglePhotoZoom(\'' + rawId + '\')">' +
-           '<img src="' + src + '" alt="相册图片">' +
-           '<div style="font-size:10.5px;color:#b08490;margin-top:3px">' + (zoomed ? '👆 点图片收起原尺寸' : '🔍 点图片展开看大图') + '</div>' +
+           '<img src="' + src + '" alt="我们的照片">' +
+           '<div style="font-size:10.5px;color:#b08490;margin-top:3px">' + (zoomed ? '👆 点照片收回来' : '✨ 点照片放大看清楚') + '</div>' +
          '</div>')
-      : '<div class="photo-img-wrap" style="padding:18px;font-size:12px;color:#b08490">☁️ 正在从云端同步加载图片...点右上同步云相册拉取</div>';
+      : '<div class="photo-img-wrap" style="padding:18px;font-size:12px;color:#b08490">☁️ 正在把照片从云端抱过来...点右上刷新一下就能出来~</div>';
 
     const xjEditBox = editXj
       ? ('<div style="margin-top:6px">' +
-           '<textarea id="pnote_in_' + rawId + '_xj" rows="2" placeholder="写下小景的照片注释...">' + escHtml(p.xj_note ? p.xj_note : "") + '</textarea>' +
+           '<textarea id="pnote_in_' + rawId + '_xj" rows="2" placeholder="写下小景想留在这张照片底下的话...">' + escHtml(p.xj_note ? p.xj_note : "") + '</textarea>' +
            '<div style="display:flex;gap:6px">' +
-             '<button class="sub-btn ok-btn" type="button" onclick="savePhotoNoteEdit(\'' + rawId + '\',\'xj\')">💾 保存注释</button>' +
+             '<button class="sub-btn ok-btn" type="button" onclick="savePhotoNoteEdit(\'' + rawId + '\',\'xj\')">💾 收好</button>' +
              '<button class="sub-btn" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'xj\')">取消</button>' +
            '</div>' +
          '</div>')
@@ -1339,9 +1360,9 @@ function renderPhotoAlbum(){
 
     const abEditBox = editAb
       ? ('<div style="margin-top:6px">' +
-           '<textarea id="pnote_in_' + rawId + '_ab" rows="2" placeholder="编辑或修改阿白的注释...">' + escHtml(p.abai_note ? p.abai_note : "") + '</textarea>' +
+           '<textarea id="pnote_in_' + rawId + '_ab" rows="2" placeholder="帮阿白改两句悄悄话...">' + escHtml(p.abai_note ? p.abai_note : "") + '</textarea>' +
            '<div style="display:flex;gap:6px">' +
-             '<button class="sub-btn ok-btn" type="button" onclick="savePhotoNoteEdit(\'' + rawId + '\',\'ab\')">💾 保存阿白注释</button>' +
+             '<button class="sub-btn ok-btn" type="button" onclick="savePhotoNoteEdit(\'' + rawId + '\',\'ab\')">💾 收好</button>' +
              '<button class="sub-btn" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'ab\')">取消</button>' +
            '</div>' +
          '</div>')
@@ -1349,20 +1370,20 @@ function renderPhotoAlbum(){
 
     return '<div class="photo-card" id="pcard_' + pid + '">' +
       '<div class="item-meta" style="margin-bottom:6px">' +
-        '<span>📅 ' + escHtml(p.time ? p.time : "") + '</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:6px"><span class="p-seq-badge">#' + seqNo + '</span><span>📅 ' + escHtml(p.time ? p.time : "") + '</span></span>' +
         '<div style="display:flex;gap:5px">' +
-          '<button class="sub-btn" style="padding:4px 8px;font-size:11px" type="button" onclick="pokeAbaiForPhoto(\'' + rawId + '\')">🔔 戳阿白评图</button>' +
-          '<button class="sub-btn danger-btn" style="padding:4px 8px;font-size:11px" type="button" onclick="deletePhotoItem(\'' + rawId + '\')">🗑️ 删除</button>' +
+          '<button class="sub-btn" style="padding:4px 8px;font-size:11px" type="button" onclick="pokeAbaiForPhoto(\'' + rawId + '\',' + seqNo + ')">🔔 喊阿白来看</button>' +
+          '<button class="sub-btn danger-btn" style="padding:4px 8px;font-size:11px" type="button" onclick="deletePhotoItem(\'' + rawId + '\')">删除</button>' +
         '</div>' +
       '</div>' +
       imgHtml +
       '<div class="p-note-box">' +
-        '<div class="p-note-head"><span style="color:#b84b6e">👧🏻 小景注释</span><button class="sub-btn" style="padding:2px 8px;font-size:11px" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'xj\')">' + (editXj ? '收起' : '✏️ 编辑') + '</button></div>' +
+        '<div class="p-note-head"><span style="color:#b84b6e">👧🏻 小景的话</span><button class="sub-btn" style="padding:2px 8px;font-size:11px" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'xj\')">' + (editXj ? '收起' : '✏️ 写两句') + '</button></div>' +
         '<div style="white-space:pre-wrap;color:#5c3a42">' + xjTxt + '</div>' +
         xjEditBox +
       '</div>' +
       '<div class="p-note-box p-note-ab">' +
-        '<div class="p-note-head"><span style="color:#3e6b9e">🐶 阿白注释</span><button class="sub-btn" style="padding:2px 8px;font-size:11px" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'ab\')">' + (editAb ? '收起' : '✏️ 编辑') + '</button></div>' +
+        '<div class="p-note-head"><span style="color:#3e6b9e">🐶 阿白的悄悄话</span><button class="sub-btn" style="padding:2px 8px;font-size:11px" type="button" onclick="openPhotoNoteEditor(\'' + rawId + '\',\'ab\')">' + (editAb ? '收起' : '✏️ 改改') + '</button></div>' +
         '<div style="white-space:pre-wrap;color:#3d536b">' + abTxt + '</div>' +
         abEditBox +
       '</div>' +
@@ -1602,6 +1623,7 @@ function processAbaiCommands(){
       const tPid = payload.id ? String(payload.id) : "latest";
       const abNote = payload.abai_note ? String(payload.abai_note) : (payload.note ? String(payload.note) : (payload.text ? String(payload.text) : ""));
       if(abNote && Store.photoAlbum.length > 0){
+        sortPhotoAlbumConsistent();
         let targetPh = (tPid === "latest") ? Store.photoAlbum[0] : Store.photoAlbum.find(function(p){ return p.id === tPid; });
         if(!targetPh) targetPh = Store.photoAlbum[0];
         targetPh.abai_note = abNote;
@@ -1797,7 +1819,9 @@ async function mergeCloudPhotos(cloudAlbum, cloudDeleted){
       }
     }
   }
-  Store.photoAlbum = Object.values(pmap).sort(function(a, b){ return itemDateSort(b.time) - itemDateSort(a.time); });
+  Store.photoAlbum = Object.values(pmap).sort(function(a, b){
+    return String(b.time ? b.time : "").localeCompare(String(a.time ? a.time : ""));
+  });
 }
 
 async function syncCloud(){
@@ -1847,6 +1871,7 @@ async function syncCloud(){
     }
     if(Array.isArray(data.emails_sent)) Store.emailsSent = data.emails_sent;
     if(Array.isArray(data.time_capsules)) Store.timeCapsules = data.time_capsules;
+    if(Array.isArray(data.saved_links)) Store.savedLinks = data.savedLinks;
     if(Array.isArray(data.saved_links)) Store.savedLinks = data.saved_links;
     if(Array.isArray(data.garden_traces)){
       Store.gardenTraces = mergeTraceArrays(Store.gardenTraces, data.garden_traces);
